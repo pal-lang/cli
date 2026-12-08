@@ -165,10 +165,10 @@ test("a lang plugin names the folders its tools write by name, never by path, an
 test("pal.toml: [plugins.<kind>] takes pins and global; older keys name their replacement", (t) => {
   const base = ['[[sources]]', 'alias = "app"', 'pal = "pal"', 'path = "src"', 'languages = ["python"]', ""];
   const files = { "src/": "", "pal/": "" };
-  const good = repository(t, { ...files, "pal.toml": ['[plugins.lang]', 'kotlin = "pal-plugin-lang-kotlin@2.0.1"', "", "[plugins.framework]", 'fastapi = "@pal-lang/framework-fastapi@0.1.1"', 'mine = "global"', "", ...base].join("\n") });
+  const good = repository(t, { ...files, "pal.toml": ['[plugins.lang]', 'kotlin = "pal-plugin-lang-kotlin@2.0.1"', "", "[plugins.framework]", 'fastapi = "@pal-lang/framework-fastapi@0.1.2"', 'mine = "global"', "", ...base].join("\n") });
   const { config, diagnostics } = loadConfig(good);
   assert.deepEqual(diagnostics, []);
-  assert.deepEqual(config?.plugins.framework, { fastapi: { package: "@pal-lang/framework-fastapi", version: "0.1.1" }, mine: "global" });
+  assert.deepEqual(config?.plugins.framework, { fastapi: { package: "@pal-lang/framework-fastapi", version: "0.1.2" }, mine: "global" });
   assert.deepEqual(config?.plugins.lang, { kotlin: { package: "pal-plugin-lang-kotlin", version: "2.0.1" } });
   assert.deepEqual(pluginPins(config)["tpl-engine"], {});
   assert.deepEqual(config?.positions.plugins["framework/fastapi"], { line: 5, col: 1 });

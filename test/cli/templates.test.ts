@@ -277,7 +277,7 @@ test("a source turns a template engine on and off: unwritten it is on when the p
   assert.match(failed.stderr, /E003 .*No tpl-engine plugin `twig`/);
   // plugin list and show say where it is on and why.
   const list = run(SHOP_ROOT(t), "plugin", "list", "--kind", "tpl-engine").stdout;
-  assert.match(list, /\ntpl-engine +jinja +preinstalled +@pal-lang\/tpl-engine-jinja@0\.1\.1 +app\/ +preinstalled\n/);
+  assert.match(list, /\ntpl-engine +jinja +preinstalled +@pal-lang\/tpl-engine-jinja@0\.1\.2 +app\/ +preinstalled\n/);
   const show = run(SHOP_ROOT(t), "plugin", "show", "tpl-engine", "jinja").stdout;
   assert.match(show, /\nExtensions: \.html, \.jinja, \.jinja2, \.j2\nOn in: app\/, without a templates line: it finds the source uses it \(templates = \[\] in a \[\[sources\]\] table turns it off\)\n/);
   assert.match(show, /\nMore \(topic\): pal-cli docs tpl-engine\/jinja\n/);

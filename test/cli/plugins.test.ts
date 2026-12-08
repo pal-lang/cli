@@ -164,7 +164,7 @@ test("a source naming an unknown framework lists it as missing; plugin show name
   assert.deepEqual([ghost.kind, ghost.origin, ghost.sources], ["framework", "missing", ["@app"]]);
   const text = run(root, "plugin", "list").stdout;
   assert.match(text, /^KIND\s+ID\s+ORIGIN\s+PACKAGE\s+SOURCES\s+TRUST\n/);
-  assert.match(text, /lang\s+python\s+preinstalled\s+@pal-lang\/lang-python@0\.1\.1\s+src\/\s+preinstalled/);
+  assert.match(text, /lang\s+python\s+preinstalled\s+@pal-lang\/lang-python@0\.1\.2\s+src\/\s+preinstalled/);
   assert.match(text, /framework\/ghost: No framework plugin `ghost`: .*pal-cli plugin add framework ghost/);
   assert.match(run(root, "plugin", "show", "framework", "fastapi").stdout, /^framework\/fastapi · preinstalled[\s\S]*Works with: python\n[\s\S]*More \(topic\): pal-cli docs framework\/fastapi/);
   capFolder(join(root, ".pal/plugins/framework/mine"), "mine", "framework", "mine");
@@ -267,7 +267,7 @@ test("a plugin named under the wrong kind is said to be of its kind; preinstalle
   assert.equal(pluginRemove(root, "framework", "glob", { home }).text, "Removed framework/glob from pal.toml.\n");
   assert.ok(readFileSync(join(root, "pal.toml"), "utf8").endsWith("\n"));
   // Jinja is preinstalled; this source names no templates and its project depends on no engine, so no source uses it.
-  assert.match((await pluginList(root, "tpl-engine", { home })).text, /^KIND +ID +ORIGIN +PACKAGE +SOURCES +TRUST\n(?:.*\n)*?tpl-engine +jinja +preinstalled +@pal-lang\/tpl-engine-jinja@0\.1\.1 +- +preinstalled\n/);
+  assert.match((await pluginList(root, "tpl-engine", { home })).text, /^KIND +ID +ORIGIN +PACKAGE +SOURCES +TRUST\n(?:.*\n)*?tpl-engine +jinja +preinstalled +@pal-lang\/tpl-engine-jinja@0\.1\.2 +- +preinstalled\n/);
 });
 
 test("removing a pin that overrides a preinstalled plugin is allowed while a source uses it: the preinstalled one serves again", (t) => {

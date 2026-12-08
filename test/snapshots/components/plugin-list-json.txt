@@ -11,7 +11,7 @@ exit 0
       "id": "javascript",
       "origin": "preinstalled",
       "package": "@pal-lang/lang-typescript",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [],
       "trust": "preinstalled",
       "dir": "<workspace>/packages/plugins/lang/typescript"
@@ -30,7 +30,7 @@ exit 0
       "id": "python",
       "origin": "preinstalled",
       "package": "@pal-lang/lang-python",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [],
       "trust": "preinstalled",
       "dir": "<workspace>/packages/plugins/lang/python"
@@ -40,7 +40,7 @@ exit 0
       "id": "typescript",
       "origin": "preinstalled",
       "package": "@pal-lang/lang-typescript",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [
         "@web"
       ],
@@ -52,7 +52,7 @@ exit 0
       "id": "angular",
       "origin": "preinstalled",
       "package": "@pal-lang/framework-angular",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [
         "@web"
       ],
@@ -77,7 +77,7 @@ exit 0
       "id": "argparse",
       "origin": "preinstalled",
       "package": "@pal-lang/framework-argparse",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [],
       "trust": "preinstalled",
       "for": [
@@ -90,7 +90,7 @@ exit 0
       "id": "fastapi",
       "origin": "preinstalled",
       "package": "@pal-lang/framework-fastapi",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [],
       "trust": "preinstalled",
       "for": [
@@ -103,7 +103,7 @@ exit 0
       "id": "react",
       "origin": "preinstalled",
       "package": "@pal-lang/framework-react",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [
         "@web"
       ],
@@ -125,7 +125,7 @@ exit 0
       "id": "vue",
       "origin": "preinstalled",
       "package": "@pal-lang/framework-vue",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [
         "@web"
       ],
@@ -150,7 +150,7 @@ exit 0
       "id": "pyright",
       "origin": "preinstalled",
       "package": "@pal-lang/analyzer-pyright",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [],
       "trust": "untrusted",
       "for": [
@@ -163,7 +163,7 @@ exit 0
       "id": "angular",
       "origin": "preinstalled",
       "package": "@pal-lang/framework-angular",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [
         "@web"
       ],
@@ -185,7 +185,7 @@ exit 0
       "id": "jinja",
       "origin": "preinstalled",
       "package": "@pal-lang/tpl-engine-jinja",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [],
       "trust": "preinstalled",
       "for": [
@@ -198,7 +198,7 @@ exit 0
       "id": "jsx",
       "origin": "preinstalled",
       "package": "@pal-lang/tpl-engine-jsx",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [
         "@web"
       ],
@@ -217,7 +217,7 @@ exit 0
       "id": "vue",
       "origin": "preinstalled",
       "package": "@pal-lang/framework-vue",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [
         "@web"
       ],
@@ -239,7 +239,7 @@ exit 0
       "id": "http",
       "origin": "preinstalled",
       "package": "@pal-lang/hub-http",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sources": [],
       "trust": "untrusted",
       "dir": "<workspace>/packages/plugins/hub/http"
