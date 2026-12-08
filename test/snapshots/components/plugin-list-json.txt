@@ -1,0 +1,251 @@
+$ pal-cli plugin list --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "plugin list",
+  "base": null,
+  "plugins": [
+    {
+      "kind": "lang",
+      "id": "javascript",
+      "origin": "preinstalled",
+      "package": "@pal-lang/lang-typescript",
+      "version": "0.1.0",
+      "sources": [],
+      "trust": "preinstalled",
+      "dir": "<workspace>/packages/plugins/lang/typescript"
+    },
+    {
+      "kind": "lang",
+      "id": "pal",
+      "origin": "builtin",
+      "package": null,
+      "version": null,
+      "sources": [],
+      "trust": null
+    },
+    {
+      "kind": "lang",
+      "id": "python",
+      "origin": "preinstalled",
+      "package": "@pal-lang/lang-python",
+      "version": "0.1.0",
+      "sources": [],
+      "trust": "preinstalled",
+      "dir": "<workspace>/packages/plugins/lang/python"
+    },
+    {
+      "kind": "lang",
+      "id": "typescript",
+      "origin": "preinstalled",
+      "package": "@pal-lang/lang-typescript",
+      "version": "0.1.0",
+      "sources": [
+        "@web"
+      ],
+      "trust": "preinstalled",
+      "dir": "<workspace>/packages/plugins/lang/typescript"
+    },
+    {
+      "kind": "framework",
+      "id": "angular",
+      "origin": "preinstalled",
+      "package": "@pal-lang/framework-angular",
+      "version": "0.1.0",
+      "sources": [
+        "@web"
+      ],
+      "trust": "preinstalled",
+      "for": [
+        "typescript",
+        "javascript"
+      ],
+      "dir": "<workspace>/packages/plugins/framework/angular",
+      "needs": [
+        {
+          "plugin": "tpl-engine/angular",
+          "state": "there"
+        }
+      ],
+      "with": [
+        "tpl-engine/angular"
+      ]
+    },
+    {
+      "kind": "framework",
+      "id": "argparse",
+      "origin": "preinstalled",
+      "package": "@pal-lang/framework-argparse",
+      "version": "0.1.0",
+      "sources": [],
+      "trust": "preinstalled",
+      "for": [
+        "python"
+      ],
+      "dir": "<workspace>/packages/plugins/framework/argparse"
+    },
+    {
+      "kind": "framework",
+      "id": "fastapi",
+      "origin": "preinstalled",
+      "package": "@pal-lang/framework-fastapi",
+      "version": "0.1.0",
+      "sources": [],
+      "trust": "preinstalled",
+      "for": [
+        "python"
+      ],
+      "dir": "<workspace>/packages/plugins/framework/fastapi"
+    },
+    {
+      "kind": "framework",
+      "id": "react",
+      "origin": "preinstalled",
+      "package": "@pal-lang/framework-react",
+      "version": "0.1.0",
+      "sources": [
+        "@web"
+      ],
+      "trust": "preinstalled",
+      "for": [
+        "typescript",
+        "javascript"
+      ],
+      "dir": "<workspace>/packages/plugins/framework/react",
+      "needs": [
+        {
+          "plugin": "tpl-engine/jsx",
+          "state": "there"
+        }
+      ]
+    },
+    {
+      "kind": "framework",
+      "id": "vue",
+      "origin": "preinstalled",
+      "package": "@pal-lang/framework-vue",
+      "version": "0.1.0",
+      "sources": [
+        "@web"
+      ],
+      "trust": "preinstalled",
+      "for": [
+        "typescript",
+        "javascript"
+      ],
+      "dir": "<workspace>/packages/plugins/framework/vue",
+      "needs": [
+        {
+          "plugin": "tpl-engine/vue",
+          "state": "there"
+        }
+      ],
+      "with": [
+        "tpl-engine/vue"
+      ]
+    },
+    {
+      "kind": "analyzer",
+      "id": "pyright",
+      "origin": "preinstalled",
+      "package": "@pal-lang/analyzer-pyright",
+      "version": "0.1.0",
+      "sources": [],
+      "trust": "untrusted",
+      "for": [
+        "python"
+      ],
+      "dir": "<workspace>/packages/plugins/analyzer/pyright"
+    },
+    {
+      "kind": "tpl-engine",
+      "id": "angular",
+      "origin": "preinstalled",
+      "package": "@pal-lang/framework-angular",
+      "version": "0.1.0",
+      "sources": [
+        "@web"
+      ],
+      "trust": "preinstalled",
+      "for": [
+        "typescript",
+        "javascript"
+      ],
+      "dir": "<workspace>/packages/plugins/framework/angular",
+      "with": [
+        "framework/angular"
+      ],
+      "neededBy": [
+        "framework/angular"
+      ]
+    },
+    {
+      "kind": "tpl-engine",
+      "id": "jinja",
+      "origin": "preinstalled",
+      "package": "@pal-lang/tpl-engine-jinja",
+      "version": "0.1.0",
+      "sources": [],
+      "trust": "preinstalled",
+      "for": [
+        "python"
+      ],
+      "dir": "<workspace>/packages/plugins/tpl-engine/jinja"
+    },
+    {
+      "kind": "tpl-engine",
+      "id": "jsx",
+      "origin": "preinstalled",
+      "package": "@pal-lang/tpl-engine-jsx",
+      "version": "0.1.0",
+      "sources": [
+        "@web"
+      ],
+      "trust": "preinstalled",
+      "for": [
+        "typescript",
+        "javascript"
+      ],
+      "dir": "<workspace>/packages/plugins/tpl-engine/jsx",
+      "neededBy": [
+        "framework/react"
+      ]
+    },
+    {
+      "kind": "tpl-engine",
+      "id": "vue",
+      "origin": "preinstalled",
+      "package": "@pal-lang/framework-vue",
+      "version": "0.1.0",
+      "sources": [
+        "@web"
+      ],
+      "trust": "preinstalled",
+      "for": [
+        "typescript",
+        "javascript"
+      ],
+      "dir": "<workspace>/packages/plugins/framework/vue",
+      "with": [
+        "framework/vue"
+      ],
+      "neededBy": [
+        "framework/vue"
+      ]
+    },
+    {
+      "kind": "hub",
+      "id": "http",
+      "origin": "preinstalled",
+      "package": "@pal-lang/hub-http",
+      "version": "0.1.0",
+      "sources": [],
+      "trust": "untrusted",
+      "dir": "<workspace>/packages/plugins/hub/http"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}
+--- stderr

@@ -1,0 +1,22 @@
+$ pal-cli status
+exit 0
+--- stdout
+status: the whole workspace
+
+Summary
+  1 new intent marked in the code, not in PAL yet: [count_step] at frontend/src/Counter.vue:8
+  Template handler frontend/src/Counter.vue:20 @click calls resetOld, which nothing in this
+    component's script names: renamed or removed? Point it at the current name.
+
+Mapping backlog (not required for your change)
+  PAL maps 0 of 8 code files: its checks speak only for those, the rest is yours to read.
+    See (an overview of every code file, by part): pal-cli survey
+    See (the adoption on one screen, with one next step): pal-cli survey --view health
+  Code PAL does not describe yet: 1 PAL file would change (pal/web/Counter.vue.pal); describe what
+    matters, leave the rest.
+    See (the preview): pal-cli capture .
+
+Next step
+  Next (write it into PAL): pal-cli capture frontend/src/Counter.vue
+        Then: pal-cli verify .
+--- stderr

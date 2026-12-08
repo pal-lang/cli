@@ -1,0 +1,22 @@
+$ pal-cli refs frontend/src/App.tsx::App.handleReset --up
+exit 0
+--- stdout
+refs: frontend/src/App.tsx::App.handleReset --up 30 --down 0
+
+frontend/src/App.tsx::App.handleReset   frontend/src/App.tsx:5-7
+
+Key: certain: the code as written says which symbol it is; name-only: only the name matches,
+       so it may be another member of that name; a site: one place it is used, path:line:col
+       (context takes that place too)
+
+UP (1 of 1 user)
+  frontend/src/App.tsx (1 user, 1 site)
+    template event onClick · certain · frontend/src/App.tsx:11:38
+
+Next step
+  Open (the first caller): pal-cli context frontend/src/App.tsx:11
+  The first caller is a template event (the template calls it): nothing in the code calls it, so it
+    has no callers of its own to list.
+  See (what a change to it reaches, up to the entries):
+    pal-cli survey --view impact frontend/src/App.tsx::App.handleReset
+--- stderr

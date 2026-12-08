@@ -1,0 +1,7 @@
+{
+  "name": "zorblet-components",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "pal": { "plugin": 1, "kind": "framework", "id": "zorblet", "contract": 2, "for": ["typescript", "javascript"] }
+}

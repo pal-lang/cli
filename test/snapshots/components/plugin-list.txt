@@ -1,0 +1,23 @@
+$ pal-cli plugin list
+exit 0
+--- stdout
+KIND         ID           ORIGIN         PACKAGE                              SOURCES         TRUST
+lang         javascript   preinstalled   @pal-lang/lang-typescript@0.1.0      -               preinstalled
+lang         pal          builtin        -                                    -               -
+lang         python       preinstalled   @pal-lang/lang-python@0.1.0          -               preinstalled
+lang         typescript   preinstalled   @pal-lang/lang-typescript@0.1.0      frontend/src/   preinstalled
+framework    angular      preinstalled   @pal-lang/framework-angular@0.1.0    frontend/src/   preinstalled
+framework    argparse     preinstalled   @pal-lang/framework-argparse@0.1.0   -               preinstalled
+framework    fastapi      preinstalled   @pal-lang/framework-fastapi@0.1.0    -               preinstalled
+framework    react        preinstalled   @pal-lang/framework-react@0.1.0      frontend/src/   preinstalled
+framework    vue          preinstalled   @pal-lang/framework-vue@0.1.0        frontend/src/   preinstalled
+analyzer     pyright      preinstalled   @pal-lang/analyzer-pyright@0.1.0     -               untrusted
+tpl-engine   angular      preinstalled   @pal-lang/framework-angular@0.1.0    frontend/src/   preinstalled
+tpl-engine   jinja        preinstalled   @pal-lang/tpl-engine-jinja@0.1.0     -               preinstalled
+tpl-engine   jsx          preinstalled   @pal-lang/tpl-engine-jsx@0.1.0       frontend/src/   preinstalled
+tpl-engine   vue          preinstalled   @pal-lang/framework-vue@0.1.0        frontend/src/   preinstalled
+hub          http         preinstalled   @pal-lang/hub-http@0.1.0             -               untrusted
+
+See (one plugin, with what it reads and its trust): pal-cli plugin show lang python
+More (writing a language plugin): pal-cli docs plugins/lang
+--- stderr

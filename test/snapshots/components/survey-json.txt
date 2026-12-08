@@ -1,0 +1,936 @@
+$ pal-cli survey --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "survey",
+  "base": null,
+  "sources": [
+    {
+      "alias": "web",
+      "language": "typescript",
+      "path": "frontend/src",
+      "tests": [],
+      "totals": {
+        "files": 8,
+        "symbols": 24,
+        "refs": {
+          "certain": 6,
+          "name_only": 1
+        },
+        "pal_files": 0,
+        "covered_files": 0
+      },
+      "modules": [
+        {
+          "path": "./",
+          "files": 8,
+          "symbols": 24,
+          "pal_files": 0,
+          "covered_files": 0,
+          "uncovered": [
+            "@web/App.tsx",
+            "@web/Button.tsx",
+            "@web/Counter.vue",
+            "@web/TodoList.vue",
+            "@web/actions.ts",
+            "@web/card.component.ts",
+            "@web/format.ts",
+            "@web/hero.component.ts"
+          ]
+        }
+      ],
+      "hubs": [
+        {
+          "symbol": "@web/actions::save",
+          "file": "@web/actions.ts",
+          "range": [
+            1,
+            3
+          ],
+          "certain": 2,
+          "name_only": 0,
+          "files": 1,
+          "sites": {
+            "certain": 2,
+            "name_only": 0
+          },
+          "raises": 0,
+          "intents": 0
+        },
+        {
+          "symbol": "@web/actions::archive",
+          "file": "@web/actions.ts",
+          "range": [
+            5,
+            7
+          ],
+          "certain": 1,
+          "name_only": 0,
+          "files": 1,
+          "sites": {
+            "certain": 1,
+            "name_only": 0
+          },
+          "raises": 0,
+          "intents": 0
+        },
+        {
+          "symbol": "@web/format::describeTodo",
+          "file": "@web/format.ts",
+          "range": [
+            5,
+            7
+          ],
+          "certain": 1,
+          "name_only": 0,
+          "files": 1,
+          "sites": {
+            "certain": 1,
+            "name_only": 0
+          },
+          "raises": 0,
+          "intents": 0
+        }
+      ],
+      "common_names": [],
+      "markers": {
+        "intents": 1,
+        "anchors": 0,
+        "proofs": 0,
+        "without_pal": [
+          "@web/Counter.vue"
+        ],
+        "distinct_intents": 1
+      },
+      "not_scanned": {
+        "files": 1,
+        "by_extension": [
+          {
+            "extension": ".html",
+            "files": 1,
+            "dirs": [
+              {
+                "dir": "./",
+                "files": 1
+              }
+            ]
+          }
+        ],
+        "assets": {
+          "files": 0,
+          "extensions": []
+        },
+        "excluded": {
+          "files": 0,
+          "dirs": []
+        },
+        "ignored": []
+      },
+      "areas": {
+        "basis": "structure",
+        "areas": [
+          {
+            "id": "area-481d1e269c",
+            "name": "App",
+            "entries": [],
+            "files": [
+              {
+                "dir": "./",
+                "files": [
+                  "App.tsx"
+                ]
+              }
+            ],
+            "uses": [
+              "@web/actions.ts",
+              "@web/Button.tsx"
+            ],
+            "hubs": [],
+            "deciders": [],
+            "shared_files": 0,
+            "called_from": 0,
+            "tests": [],
+            "certain_tests": 0,
+            "tests_by_reach": [],
+            "pal": {
+              "covered_files": 0,
+              "files": 1
+            },
+            "reached_by": {
+              "files": 1,
+              "share": 0.125
+            },
+            "signals": {
+              "guarded": {
+                "entries": 0,
+                "guards": []
+              },
+              "effects": {},
+              "sensitive": 0,
+              "churn": null
+            }
+          },
+          {
+            "id": "area-319860f862",
+            "name": "Counter",
+            "entries": [],
+            "files": [
+              {
+                "dir": "./",
+                "files": [
+                  "Counter.vue"
+                ]
+              }
+            ],
+            "uses": [
+              "@web/format.ts"
+            ],
+            "hubs": [],
+            "deciders": [],
+            "shared_files": 0,
+            "called_from": 0,
+            "tests": [],
+            "certain_tests": 0,
+            "tests_by_reach": [],
+            "pal": {
+              "covered_files": 0,
+              "files": 1
+            },
+            "reached_by": {
+              "files": 1,
+              "share": 0.125
+            },
+            "signals": {
+              "guarded": {
+                "entries": 0,
+                "guards": []
+              },
+              "effects": {},
+              "sensitive": 0,
+              "churn": null
+            }
+          },
+          {
+            "id": "area-729d4b9569",
+            "name": "TodoList",
+            "entries": [],
+            "files": [
+              {
+                "dir": "./",
+                "files": [
+                  "TodoList.vue"
+                ]
+              }
+            ],
+            "uses": [
+              "@web/format.ts"
+            ],
+            "hubs": [],
+            "deciders": [],
+            "shared_files": 0,
+            "called_from": 0,
+            "tests": [],
+            "certain_tests": 0,
+            "tests_by_reach": [],
+            "pal": {
+              "covered_files": 0,
+              "files": 1
+            },
+            "reached_by": {
+              "files": 1,
+              "share": 0.125
+            },
+            "signals": {
+              "guarded": {
+                "entries": 0,
+                "guards": []
+              },
+              "effects": {},
+              "sensitive": 0,
+              "churn": null
+            }
+          },
+          {
+            "id": "area-ef24818bd3",
+            "name": "hero.component",
+            "entries": [],
+            "files": [
+              {
+                "dir": "./",
+                "files": [
+                  "hero.component.ts"
+                ]
+              }
+            ],
+            "uses": [
+              "@web/actions.ts"
+            ],
+            "hubs": [],
+            "deciders": [],
+            "shared_files": 0,
+            "called_from": 0,
+            "tests": [],
+            "certain_tests": 0,
+            "tests_by_reach": [],
+            "pal": {
+              "covered_files": 0,
+              "files": 1
+            },
+            "reached_by": {
+              "files": 1,
+              "share": 0.125
+            },
+            "signals": {
+              "guarded": {
+                "entries": 0,
+                "guards": []
+              },
+              "effects": {},
+              "sensitive": 0,
+              "churn": null
+            }
+          },
+          {
+            "id": "area-5b03f78c25",
+            "name": "actions",
+            "entries": [],
+            "files": [
+              {
+                "dir": "./",
+                "files": [
+                  "actions.ts"
+                ]
+              }
+            ],
+            "uses": [],
+            "hubs": [
+              {
+                "symbol": "@web/actions::save",
+                "certain": 2,
+                "file": "@web/actions.ts",
+                "line": 1
+              }
+            ],
+            "deciders": [],
+            "shared_files": 0,
+            "called_from": 2,
+            "tests": [],
+            "certain_tests": 0,
+            "tests_by_reach": [],
+            "pal": {
+              "covered_files": 0,
+              "files": 1
+            },
+            "reached_by": {
+              "files": 3,
+              "share": 0.375
+            },
+            "foundation": "shared",
+            "signals": {
+              "guarded": {
+                "entries": 0,
+                "guards": []
+              },
+              "effects": {},
+              "sensitive": 0,
+              "churn": null
+            }
+          },
+          {
+            "id": "area-6b39b919d3",
+            "name": "format",
+            "entries": [],
+            "files": [
+              {
+                "dir": "./",
+                "files": [
+                  "format.ts"
+                ]
+              }
+            ],
+            "uses": [],
+            "hubs": [],
+            "deciders": [],
+            "shared_files": 0,
+            "called_from": 1,
+            "tests": [],
+            "certain_tests": 0,
+            "tests_by_reach": [],
+            "pal": {
+              "covered_files": 0,
+              "files": 1
+            },
+            "reached_by": {
+              "files": 3,
+              "share": 0.375
+            },
+            "foundation": "shared",
+            "signals": {
+              "guarded": {
+                "entries": 0,
+                "guards": []
+              },
+              "effects": {},
+              "sensitive": 0,
+              "churn": null
+            }
+          },
+          {
+            "id": "area-193d8ab671",
+            "name": "Button",
+            "entries": [],
+            "files": [
+              {
+                "dir": "./",
+                "files": [
+                  "Button.tsx"
+                ]
+              }
+            ],
+            "uses": [],
+            "hubs": [],
+            "deciders": [],
+            "shared_files": 0,
+            "called_from": 0,
+            "tests": [],
+            "certain_tests": 0,
+            "tests_by_reach": [],
+            "pal": {
+              "covered_files": 0,
+              "files": 1
+            },
+            "reached_by": {
+              "files": 2,
+              "share": 0.25
+            },
+            "foundation": "shared",
+            "signals": {
+              "guarded": {
+                "entries": 0,
+                "guards": []
+              },
+              "effects": {},
+              "sensitive": 0,
+              "churn": null
+            }
+          }
+        ],
+        "shared": []
+      },
+      "structure": {
+        "basis": "median",
+        "split": {
+          "vfi": 1,
+          "vfo": 2
+        },
+        "files": 8,
+        "edges": 5,
+        "propagation_cost": 0.203125,
+        "left_out_name_only": 0.16666666666666666,
+        "cycles": [],
+        "levels": [
+          {
+            "level": 0,
+            "files": [
+              "@web/Button.tsx",
+              "@web/actions.ts",
+              "@web/format.ts"
+            ]
+          },
+          {
+            "level": 1,
+            "files": [
+              "@web/App.tsx",
+              "@web/Counter.vue",
+              "@web/TodoList.vue",
+              "@web/hero.component.ts"
+            ]
+          }
+        ],
+        "roles": {
+          "@web/App.tsx": {
+            "role": "control",
+            "level": 1,
+            "vfi": 1,
+            "vfo": 3
+          },
+          "@web/Button.tsx": {
+            "role": "shared",
+            "level": 0,
+            "vfi": 2,
+            "vfo": 1
+          },
+          "@web/Counter.vue": {
+            "role": "periphery",
+            "level": 1,
+            "vfi": 1,
+            "vfo": 2
+          },
+          "@web/TodoList.vue": {
+            "role": "periphery",
+            "level": 1,
+            "vfi": 1,
+            "vfo": 2
+          },
+          "@web/actions.ts": {
+            "role": "shared",
+            "level": 0,
+            "vfi": 3,
+            "vfo": 1
+          },
+          "@web/format.ts": {
+            "role": "shared",
+            "level": 0,
+            "vfi": 3,
+            "vfo": 1
+          },
+          "@web/hero.component.ts": {
+            "role": "periphery",
+            "level": 1,
+            "vfi": 1,
+            "vfo": 2
+          }
+        },
+        "isolated": [
+          "@web/card.component.ts"
+        ]
+      },
+      "parts": [
+        {
+          "role": "control",
+          "files": [
+            "frontend/src/App.tsx"
+          ],
+          "lines": 15,
+          "entries": 0,
+          "raises": 0,
+          "tests": 0,
+          "pal": {
+            "covered": 0,
+            "coded": 1
+          }
+        },
+        {
+          "role": "shared",
+          "files": [
+            "frontend/src/actions.ts",
+            "frontend/src/format.ts",
+            "frontend/src/Button.tsx"
+          ],
+          "lines": 21,
+          "entries": 0,
+          "raises": 0,
+          "tests": 0,
+          "pal": {
+            "covered": 0,
+            "coded": 3
+          }
+        },
+        {
+          "role": "periphery",
+          "files": [
+            "frontend/src/TodoList.vue",
+            "frontend/src/hero.component.ts",
+            "frontend/src/Counter.vue"
+          ],
+          "lines": 72,
+          "entries": 0,
+          "raises": 0,
+          "tests": 0,
+          "pal": {
+            "covered": 0,
+            "coded": 3
+          }
+        },
+        {
+          "role": "isolated",
+          "files": [
+            "frontend/src/card.component.ts"
+          ],
+          "lines": 15,
+          "entries": 0,
+          "raises": 0,
+          "tests": 0,
+          "pal": {
+            "covered": 0,
+            "coded": 1
+          }
+        }
+      ],
+      "signals": {
+        "sources": {
+          "guarded": "none: no framework named",
+          "effects": "the lang plugins' effects",
+          "sensitive": "default words: token, secret, cookie, password",
+          "churn": null
+        },
+        "modules": []
+      },
+      "slices": [
+        {
+          "area": "area-481d1e269c",
+          "name": "App",
+          "signals": 0,
+          "adoptable": false,
+          "centrality": 0,
+          "called_from": 0,
+          "tests": 0,
+          "sensitive": 0,
+          "files": 1,
+          "raises": 0,
+          "why": [
+            "no test reaches it"
+          ]
+        },
+        {
+          "area": "area-319860f862",
+          "name": "Counter",
+          "signals": 0,
+          "adoptable": false,
+          "centrality": 0,
+          "called_from": 0,
+          "tests": 0,
+          "sensitive": 0,
+          "files": 1,
+          "raises": 0,
+          "why": [
+            "no test reaches it"
+          ]
+        },
+        {
+          "area": "area-729d4b9569",
+          "name": "TodoList",
+          "signals": 0,
+          "adoptable": false,
+          "centrality": 0,
+          "called_from": 0,
+          "tests": 0,
+          "sensitive": 0,
+          "files": 1,
+          "raises": 0,
+          "why": [
+            "no test reaches it"
+          ]
+        },
+        {
+          "area": "area-ef24818bd3",
+          "name": "hero.component",
+          "signals": 0,
+          "adoptable": false,
+          "centrality": 0,
+          "called_from": 0,
+          "tests": 0,
+          "sensitive": 0,
+          "files": 1,
+          "raises": 0,
+          "why": [
+            "no test reaches it"
+          ]
+        },
+        {
+          "area": "area-5b03f78c25",
+          "name": "actions",
+          "signals": 0,
+          "adoptable": false,
+          "centrality": 0.25,
+          "called_from": 2,
+          "tests": 0,
+          "sensitive": 0,
+          "files": 1,
+          "raises": 0,
+          "foundation": "shared",
+          "why": [
+            "called from 2 files outside it",
+            "no test reaches it"
+          ]
+        },
+        {
+          "area": "area-6b39b919d3",
+          "name": "format",
+          "signals": 0,
+          "adoptable": false,
+          "centrality": 0.125,
+          "called_from": 1,
+          "tests": 0,
+          "sensitive": 0,
+          "files": 1,
+          "raises": 0,
+          "foundation": "shared",
+          "why": [
+            "called from 1 file outside it",
+            "no test reaches it"
+          ]
+        },
+        {
+          "area": "area-193d8ab671",
+          "name": "Button",
+          "signals": 0,
+          "adoptable": false,
+          "centrality": 0,
+          "called_from": 0,
+          "tests": 0,
+          "sensitive": 0,
+          "files": 1,
+          "raises": 0,
+          "foundation": "shared",
+          "why": [
+            "no test reaches it"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "file": "frontend/src/App.tsx",
+          "lines": 15,
+          "symbols": 2,
+          "definitions": 2,
+          "used_by": [],
+          "uses": [
+            "frontend/src/Button.tsx",
+            "frontend/src/actions.ts"
+          ],
+          "called_from": 0,
+          "calls_into": 1,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 0,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        },
+        {
+          "file": "frontend/src/Button.tsx",
+          "lines": 3,
+          "symbols": 1,
+          "definitions": 1,
+          "used_by": [
+            "frontend/src/App.tsx"
+          ],
+          "uses": [],
+          "called_from": 0,
+          "calls_into": 0,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 0,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        },
+        {
+          "file": "frontend/src/Counter.vue",
+          "lines": 21,
+          "symbols": 3,
+          "definitions": 2,
+          "used_by": [],
+          "uses": [
+            "frontend/src/format.ts"
+          ],
+          "called_from": 0,
+          "calls_into": 0,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 1,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        },
+        {
+          "file": "frontend/src/TodoList.vue",
+          "lines": 28,
+          "symbols": 4,
+          "definitions": 4,
+          "used_by": [],
+          "uses": [
+            "frontend/src/format.ts"
+          ],
+          "called_from": 0,
+          "calls_into": 1,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 0,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        },
+        {
+          "file": "frontend/src/actions.ts",
+          "lines": 7,
+          "symbols": 2,
+          "definitions": 2,
+          "used_by": [
+            "frontend/src/App.tsx",
+            "frontend/src/hero.component.ts"
+          ],
+          "uses": [],
+          "called_from": 2,
+          "calls_into": 0,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 0,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        },
+        {
+          "file": "frontend/src/card.component.ts",
+          "lines": 15,
+          "symbols": 3,
+          "definitions": 3,
+          "used_by": [],
+          "uses": [],
+          "called_from": 0,
+          "calls_into": 0,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 0,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        },
+        {
+          "file": "frontend/src/format.ts",
+          "lines": 11,
+          "symbols": 3,
+          "definitions": 3,
+          "used_by": [
+            "frontend/src/Counter.vue",
+            "frontend/src/TodoList.vue"
+          ],
+          "uses": [],
+          "called_from": 1,
+          "calls_into": 0,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 0,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        },
+        {
+          "file": "frontend/src/hero.component.ts",
+          "lines": 23,
+          "symbols": 6,
+          "definitions": 6,
+          "used_by": [],
+          "uses": [
+            "frontend/src/actions.ts"
+          ],
+          "called_from": 0,
+          "calls_into": 1,
+          "tests": [],
+          "tests_by_name": [],
+          "markers": {
+            "intents": 0,
+            "anchors": 0,
+            "proofs": 0
+          },
+          "pal": false,
+          "raises": [],
+          "refusals": [],
+          "effects": {},
+          "sensitive": []
+        }
+      ],
+      "test_reach": {
+        "depth": 3,
+        "files": []
+      },
+      "untested": [
+        "@web/App.tsx",
+        "@web/Button.tsx",
+        "@web/Counter.vue",
+        "@web/TodoList.vue",
+        "@web/actions.ts",
+        "@web/card.component.ts",
+        "@web/format.ts",
+        "@web/hero.component.ts"
+      ],
+      "no_callers": {
+        "entry": 0,
+        "language": 0,
+        "unreferenced": 3,
+        "not_followed": 0
+      },
+      "unreferenced": [
+        {
+          "symbol": "@web/TodoList.vue::data",
+          "file": "@web/TodoList.vue",
+          "range": [
+            13,
+            15
+          ],
+          "kind": "method"
+        },
+        {
+          "symbol": "@web/format::unusedFormat",
+          "file": "@web/format.ts",
+          "range": [
+            9,
+            11
+          ],
+          "kind": "function"
+        },
+        {
+          "symbol": "@web/hero.component::HeroComponent.unusedMember",
+          "file": "@web/hero.component.ts",
+          "range": [
+            20,
+            22
+          ],
+          "kind": "method"
+        }
+      ],
+      "not_followed": [],
+      "entry_points_unknown": {
+        "reason": "no framework named for @web: entry points unknown",
+        "suggest": []
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}
+--- stderr

@@ -1,0 +1,28 @@
+$ pal-cli context frontend/src/hero.component.ts --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "context",
+  "base": null,
+  "target": {
+    "id": "@web/hero.component",
+    "file": "@web/hero.component.ts",
+    "line": null
+  },
+  "pal": null,
+  "intents": [],
+  "flows": [],
+  "used_by": [],
+  "refs": null,
+  "code": {
+    "file": "@web/hero.component.ts",
+    "range": null
+  },
+  "work": [],
+  "comment": "//",
+  "changeGroups": [],
+  "errors": [],
+  "warnings": []
+}
+--- stderr

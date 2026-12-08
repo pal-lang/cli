@@ -1,0 +1,25 @@
+$ pal-cli refs h frontend/src/actions.ts::save --up
+exit 0
+--- stdout
+refs: h frontend/src/actions.ts::save --up
+
+frontend/src/actions.ts::save   frontend/src/actions.ts:1-3
+
+Key: certain: the code as written says which symbol it is; name-only: only the name matches,
+       so it may be another member of that name; a site: one place it is used, path:line:col
+       (context takes that place too)
+
+UP, horizontal (4 of 4 symbols)
+  Level 1
+  frontend/src/App.tsx (3 symbols, 3 sites)
+    frontend/src/App.tsx::App · certain · frontend/src/App.tsx:10:43
+    frontend/src/App.tsx::App.handleReset · certain · frontend/src/App.tsx:6:5
+    template event onSubmit · certain · frontend/src/App.tsx:12:23
+  Level 2
+  frontend/src/App.tsx (1 symbol, 1 site)
+    template event onClick · certain · frontend/src/App.tsx:11:38
+
+Next step
+  Open (the first one listed): pal-cli context frontend/src/App.tsx:10
+  See (its own refs): pal-cli refs frontend/src/App.tsx::App
+--- stderr

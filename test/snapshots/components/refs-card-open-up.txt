@@ -1,0 +1,22 @@
+$ pal-cli refs frontend/src/card.component.ts::CardComponent.open --up
+exit 0
+--- stdout
+refs: frontend/src/card.component.ts::CardComponent.open --up 30 --down 0
+
+frontend/src/card.component.ts::CardComponent.open   frontend/src/card.component.ts:8-10
+
+Key: certain: the code as written says which symbol it is; name-only: only the name matches,
+       so it may be another member of that name; a site: one place it is used, path:line:col
+       (context takes that place too)
+
+UP (1 of 1 user)
+  frontend/src/card.component.html (1 user, 1 site)
+    template event (click) · certain · frontend/src/card.component.html:2:20
+
+Next step
+  Open (the first caller): pal-cli context frontend/src/card.component.html:2
+  The first caller is a template event (the template calls it): nothing in the code calls it, so it
+    has no callers of its own to list.
+  See (what a change to it reaches, up to the entries):
+    pal-cli survey --view impact frontend/src/card.component.ts::CardComponent.open
+--- stderr

@@ -1,0 +1,90 @@
+$ pal-cli refs frontend/src/actions.ts::save --up --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "refs",
+  "base": null,
+  "symbol": {
+    "id": "@web/actions::save",
+    "file": "@web/actions.ts",
+    "range": [
+      1,
+      3
+    ]
+  },
+  "mode": "v",
+  "up": {
+    "total": 3,
+    "certain": 3,
+    "name_only": 0,
+    "truncated": 0,
+    "files": [
+      {
+        "file": "@web/App.tsx",
+        "count": 3,
+        "symbols": [
+          {
+            "id": "@web/App::App",
+            "lines": [
+              10
+            ],
+            "match": "certain",
+            "sites": [
+              {
+                "file": "@web/App.tsx",
+                "line": 10,
+                "col": 43,
+                "kind": "call",
+                "match": "certain"
+              }
+            ]
+          },
+          {
+            "id": "@web/App::App.handleReset",
+            "lines": [
+              6
+            ],
+            "match": "certain",
+            "sites": [
+              {
+                "file": "@web/App.tsx",
+                "line": 6,
+                "col": 5,
+                "kind": "call",
+                "match": "certain"
+              }
+            ]
+          },
+          {
+            "id": "@web/App.tsx#event:12:23",
+            "origin": {
+              "kind": "event",
+              "label": "onSubmit",
+              "position": {
+                "line": 12,
+                "col": 23
+              }
+            },
+            "lines": [
+              12
+            ],
+            "match": "certain",
+            "sites": [
+              {
+                "file": "@web/App.tsx",
+                "line": 12,
+                "col": 23,
+                "kind": "event",
+                "match": "certain"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}
+--- stderr

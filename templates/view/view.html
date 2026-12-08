@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="pal-cli survey --format html">
+<title><!--PAL:TITLE--></title>
+<style>
+<!--PAL:STYLE-->
+</style>
+</head>
+<body>
+<a class="skip" href="#outline-tree">Skip to the outline</a>
+<header class="top">
+  <div class="title">
+    <h1 id="page-title"><!--PAL:TITLE--></h1>
+    <nav id="trail" class="trail" aria-label="Levels you came through"></nav>
+  </div>
+  <div class="tools">
+    <label class="search">
+      <span class="visually-hidden">Search the outline by slug, words, path or symbol name</span>
+      <input id="search" type="search" placeholder="search: slug, words or path" autocomplete="off" spellcheck="false">
+    </label>
+    <button id="legend-button" type="button" aria-expanded="false" aria-controls="legend">Legend</button>
+    <button id="theme-button" type="button" aria-label="Switch between the light and the dark theme">Theme</button>
+  </div>
+  <div id="legend" class="legend" hidden></div>
+</header>
+<main class="panes">
+  <section class="pane outline" aria-labelledby="outline-heading">
+    <h2 id="outline-heading">Outline</h2>
+    <div id="outline-by" class="outline-by" role="group" aria-label="Outline by" hidden><button type="button" data-by="file" aria-pressed="true">by PAL file</button><button type="button" data-by="domain" aria-pressed="false">by domain</button></div>
+    <div id="outline-tree" class="tree" role="tree" aria-labelledby="outline-heading"></div>
+    <div id="elsewhere" class="elsewhere"></div>
+  </section>
+  <section class="pane diagram" aria-labelledby="diagram-heading">
+    <h2 id="diagram-heading">Diagram</h2>
+    <div id="whatif-banner" class="banner" hidden></div>
+    <div id="diagram" class="canvas"></div>
+    <p id="link-info" class="link-info" aria-live="polite"></p>
+  </section>
+  <section class="pane details" aria-labelledby="details-heading">
+    <h2 id="details-heading">Details</h2>
+    <div id="details"></div>
+  </section>
+</main>
+<footer class="limits">
+  <div id="limits"></div>
+  <p id="status" class="visually-hidden" aria-live="polite"></p>
+</footer>
+<noscript><p class="noscript">This page draws its outline and diagram with JavaScript, which is off. The same view as text: <code><!--PAL:COMMAND--></code></p></noscript>
+<script id="pal-view-data" type="application/json"><!--PAL:DATA--></script>
+<script>
+<!--PAL:SCRIPT-->
+</script>
+</body>
+</html>

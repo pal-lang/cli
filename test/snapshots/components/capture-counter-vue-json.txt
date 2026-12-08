@@ -1,0 +1,47 @@
+$ pal-cli capture frontend/src/Counter.vue --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "capture",
+  "base": null,
+  "scope": {
+    "requested": [
+      "frontend/src/Counter.vue"
+    ],
+    "paths": [
+      "frontend/src/Counter.vue"
+    ]
+  },
+  "preview": true,
+  "files": [
+    {
+      "pal": "pal/web/Counter.vue.pal",
+      "created": true,
+      "pal_diff": "@@ -0,0 +1,2 @@\n+routine increment()\n+  !! [count_step] the count grows by one per click"
+    }
+  ],
+  "skipped": [],
+  "notes": 0,
+  "marked": [
+    "[count_step] frontend/src/Counter.vue:9 (1 line)"
+  ],
+  "missed_refusals": [],
+  "markerless": [],
+  "reasons_beside": [],
+  "snapshot": "<snapshot>",
+  "written": [],
+  "problem": null,
+  "next": "read the PAL diff below, then apply it:",
+  "followUp": [
+    "pal-cli",
+    "capture",
+    "frontend/src/Counter.vue",
+    "--apply",
+    "--snapshot",
+    "<snapshot>"
+  ],
+  "errors": [],
+  "warnings": []
+}
+--- stderr

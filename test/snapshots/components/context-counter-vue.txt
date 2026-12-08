@@ -1,0 +1,26 @@
+$ pal-cli context frontend/src/Counter.vue
+exit 0
+--- stdout
+context: frontend/src/Counter.vue
+
+TARGET  frontend/src/Counter.vue
+PAL     none: no PAL file covers this code
+        See (this file's place, users and tests): pal-cli survey frontend/src/Counter.vue
+INTENTS none
+          to add an intent: write // pal-intent: a_slug the intent in words, above the line that
+            enforces it, then capture
+          How: pal-cli docs writing/markers
+MARKERS [count_step] written here, not in PAL yet.
+        See (capture drafts them): pal-cli capture frontend/src/Counter.vue
+        How (capture works): pal-cli docs capture
+FLOW    none
+IN FLOW none
+CALLERS List (one routine's users and dependencies, increment for example):
+          pal-cli refs frontend/src/Counter.vue::increment
+        (code that asks for a declaration by a name string, such as can(user, "update", doc), is not
+          followed: search for that name)
+NOTES   none in this file
+WORK    none
+YOURS   the facts PAL can trace, not the whole picture: read the code, search where a line says none
+        More (what PAL does not see): pal-cli docs workflow/boundaries
+--- stderr

@@ -1,0 +1,29 @@
+$ pal-cli verify .
+exit 0
+--- stdout
+verify: .
+
+Summary
+  Map: agrees with the code
+  Proof: [count_step] has no proof case (optional: proofs are representative); its marker is checked
+  Agreement: 1 intent not agreed yet ([count_step]) (plain verify does not check agreement;
+             --require-agreed does)
+  Template handler frontend/src/Counter.vue:20 @click calls resetOld, which nothing in its script
+    names: fix it before closing.
+  Nothing of yours was closed: none was open and ready to close in this scope.
+  PAL maps 1 of 8 code files: its checks speak only for those, the rest is yours to read.
+    See (an overview of every code file, by part): pal-cli survey
+  0 test files scanned
+
+Proof coverage
+  No proof case: [count_step] (optional: proofs are representative); its marker is checked.
+    See (it): pal-cli decisions '!count_step'
+    More (adding one): pal-cli docs writing/proofs
+
+Next step
+  Open items: 1 for the human, on intent [count_step] (new intent); none for you
+  See (the wording to show the human; ask once, in business terms): pal-cli approve . --wording
+  Run (after their yes, or now if the human's own request asked for this; if unsure, ask):
+    pal-cli approve . --record
+  How (review works): pal-cli docs workflow/review
+--- stderr

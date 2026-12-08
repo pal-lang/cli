@@ -1,0 +1,2 @@
+<<let total = 90>>
+<b>Sum: <<print total>></b>

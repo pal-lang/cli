@@ -1,0 +1,65 @@
+$ pal-cli refs frontend/src/TodoList.vue::clearDone --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "refs",
+  "base": null,
+  "symbol": {
+    "id": "@web/TodoList.vue::clearDone",
+    "file": "@web/TodoList.vue",
+    "range": [
+      23,
+      25
+    ]
+  },
+  "mode": "v",
+  "up": {
+    "total": 1,
+    "certain": 1,
+    "name_only": 0,
+    "truncated": 0,
+    "files": [
+      {
+        "file": "@web/TodoList.vue",
+        "count": 1,
+        "symbols": [
+          {
+            "id": "@web/TodoList.vue#event:5:19",
+            "origin": {
+              "kind": "event",
+              "label": "@click",
+              "position": {
+                "line": 5,
+                "col": 19
+              }
+            },
+            "lines": [
+              5
+            ],
+            "match": "certain",
+            "sites": [
+              {
+                "file": "@web/TodoList.vue",
+                "line": 5,
+                "col": 19,
+                "kind": "event",
+                "match": "certain"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "down": {
+    "total": 0,
+    "certain": 0,
+    "name_only": 0,
+    "truncated": 0,
+    "files": []
+  },
+  "errors": [],
+  "warnings": []
+}
+--- stderr

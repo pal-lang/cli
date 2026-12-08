@@ -1,0 +1,21 @@
+$ pal-cli refs frontend/src/format.ts::describeTodo --up
+exit 0
+--- stdout
+refs: frontend/src/format.ts::describeTodo --up 30 --down 0
+
+frontend/src/format.ts::describeTodo   frontend/src/format.ts:5-7
+
+Key: certain: the code as written says which symbol it is; name-only: only the name matches,
+       so it may be another member of that name; a site: one place it is used, path:line:col
+       (context takes that place too)
+
+UP (1 of 1 user)
+  frontend/src/TodoList.vue (1 user, 1 site)
+    frontend/src/TodoList.vue::label · certain · frontend/src/TodoList.vue:21:14
+
+Next step
+  Open (the first caller): pal-cli context frontend/src/TodoList.vue:21
+  See (its callers): pal-cli refs frontend/src/TodoList.vue::label --up
+  See (what a change to it reaches, up to the entries):
+    pal-cli survey --view impact frontend/src/format.ts::describeTodo
+--- stderr

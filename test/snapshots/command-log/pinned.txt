@@ -1,0 +1,750 @@
+==== pal-cli  (exit 0)
+---- stdout
+PAL keeps this project's agreed intents beside the code that enforces them, with the notes each
+session leaves. It is your briefing and your memory, not your task.
+
+By question:
+  What was agreed about this?          pal-cli decisions --match '<words>'
+  What holds at this spot?             pal-cli context <path>:<line>
+  Who calls or reads this?             pal-cli refs <path>::<name> --up
+  What does this call, in order?       pal-cli calls <path>::<name>
+  Which routes pass this gate?         pal-cli refs <path>::<gate> --up
+  Which tests reach this?              pal-cli context <path>::<name>
+  Which entries does this path have?   pal-cli survey --section entry-points <route path>
+  How does one request travel?         pal-cli survey --view flow <route path>
+  Where does a journey lead next?      pal-cli survey --view journey <route path>
+  Which other systems does it talk to? pal-cli survey --section bridges
+  What does changing this reach?       pal-cli survey --view impact <path>::<name>
+  What did my change touch?            pal-cli survey --view impact changed
+  What is this codebase made of?       pal-cli survey
+  Which part uses which, as a picture? pal-cli survey --view codebase
+  What serves what; what would reopen? pal-cli survey --view intents
+  What are its stories; how settled?   pal-cli survey --view storyboard
+  What are its domains and entities?   pal-cli glossary
+  Which decisions belong to a domain?  pal-cli decisions --domain <name>
+  Which decisions involve an entity?   pal-cli decisions --entity <name>
+  (<name>: a function, a class, a method or a field as Class.member, or a module-level value)
+
+What PAL gives you:
+  pal-cli context <file:line>          the intents at a spot, where each is enforced and tested,
+                                       what runs before it, and the notes left there
+  pal-cli status <target>              what is waiting in a scope
+  pal-cli decisions --match '<words>'  any intent by its words; with no flag, every intent,
+                                       one line each
+  pal-cli note <tag>                   the notes by tag
+  pal-cli sdp                          practice recipes for where a change goes
+
+What you give back, as comments in the code you build:
+  pal-intent: <slug> <the intent in plain words> above the check that enforces it, and
+  /pal-intent: <slug> after its last line when the check is more than one statement (a marker alone
+  covers the next statement only); pal-proof: <slug>/<case> above its test; pal-note: [doubt] ...
+  beside the code it is about.
+  pal-cli capture <files> records them and shows what each new marker covers.
+
+The cycle (each command prints the next one):
+  Before:  pal-cli status, then pal-cli context <target> for each spot you change
+  During:  code, markers and tests; pal-cli capture <files>; pal-cli status lists what is still
+           needed
+  After:   pal-cli verify . --run closes your own items once the map agrees with the code; what
+           stays open is the human's. Where no test runner is set, run pal-cli verify . alone.
+
+Where the human comes in:
+  An intent their request states is already theirs (new, or a change to an agreed one):
+  pal-cli approve . --record once the code follows. An intent nobody asked for, or a change they did
+  not ask for: show them pal-cli approve . in business terms; after their yes, the same with
+  --record. verify and --record end with what is left.
+
+Targets: paths, symbols, file:line or quoted '!slug'. A range file:a-b: context shows that range,
+other commands read its first line; file:line:col is read as file:line. Output names every file by
+its repository path; a target may also name it @alias/path (the source alias from pal.toml). The
+target `changed` is what differs from the PAL record:
+  See: pal-cli survey --view impact changed
+
+You are free: PAL is a map, not the territory. Read the code, think, build; PAL says where its
+picture ends.
+  More (where its picture ends): pal-cli docs workflow/boundaries
+  How (the guide): pal-cli docs workflow/start
+  List (every topic): pal-cli docs topics
+
+Usage: pal-cli [options] [command]
+
+Map agreed software decisions to code with Progressive Agreement Language.
+
+Options:
+  -V, --version                             output the version number
+  --json                                    print JSON output
+  --root <dir>                              repository root (default: nearest directory with
+                                            pal.toml)
+  -h, --help                                display help for command
+
+Ask PAL:
+  context [options] <target...>             the intents at a spot: where each is enforced and
+                                            tested, what runs before it, callers and notes
+  decisions [options] [target...]           every intent at a glance, one line each with its place
+                                            in the code; a target: its intents in full; --all: every
+                                            intent in full; --details: also the intents that serve
+                                            each; any intent by its words (--match)
+  note [options] [tag...]                   the notes sessions left as pal-note: comments, in code
+                                            and in PAL files, by tag (those tagged exactly first,
+                                            then close forms of the tag)
+  survey [options] [path...]                walk the real code before adopting: the overview (each
+                                            source's parts and lenses), then one part (--part), one
+                                            file (its path), or one lens (--section)
+  refs [options] <symbol-or-mode> [symbol]  who uses a symbol (UP) and what it uses (DOWN), each
+                                            site by file:line:column, before you change it
+  calls [options] <symbol...>               list calls in order for each real-code symbol, with
+                                            targets and stage spellings
+  outline [options] [path...]               the project's PAL as a tree: each PAL file, its
+                                            declarations, each intent by [slug] with its state, and
+                                            how much of each flow the code implements
+  glossary [name...]                        the project's domains, categories and business entities,
+                                            as pal/_domains.pal, _categories.pal and _entities.pal
+                                            write them
+  internal                                  the older names of refs and calls, kept for older
+                                            sessions
+
+Tell PAL:
+  capture [options] <path...>               turn your markers and code into the record: preview,
+                                            then --apply
+
+Check and close:
+  status [options] [target...]              what is waiting in a scope: work the change still needs,
+                                            problems, and a count of open items
+  verify [options] [target...]              check a scope's intents against the code, list or run
+                                            (--run) the tests tagged to them, and close your items
+                                            on a pass
+  review [options] [target...]              a change's open items, by who closes them: Needs human
+                                            decision (the human's, each intent in one block) and
+                                            Closes on verify (yours), with the next step for each
+  approve [target...]                       show the exact wording of intents for the human;
+                                            --record records their agreement
+  audit [options] [target...]               compare saved PAL and marked source lines against a Git
+                                            commit for PR review (edits elsewhere in a routine and
+                                            changed intent values: review)
+  fmt [options] [paths...]                  normalise the layout of PAL files without changing their
+                                            meaning
+
+Setup and guidance:
+  init [options]                            set up PAL in this repository: pal.toml, the PAL maps,
+                                            .gitignore and AGENTS.md
+  docs [topic...]                           print the topic index, one topic, or all topics
+  sdp [topic]                               find software development practices and project
+                                            overrides
+  plugin                                    list, show, add, trust and remove plugins: languages,
+                                            frameworks, analyzers, template engines and hubs
+  log [options]                             the local record of runs and hub traffic; sends nothing
+
+Integrations:
+  hub                                       keep this project's stories, features and decisions on a
+                                            hub and hear back from it, through the hub plugin
+                                            pal-hub.toml names
+  version                                   show the package version and installed CLI build
+                                            identity
+  lsp                                       run PAL’s editor language server
+
+Commands:
+  help [command]                            display help for command
+
+pal-cli --help prints the usage and the commands alone.
+---- stderr
+
+==== pal-cli --help (exit 0)
+---- stdout
+Usage: pal-cli [options] [command]
+
+Map agreed software decisions to code with Progressive Agreement Language.
+
+Options:
+  -V, --version                             output the version number
+  --json                                    print JSON output
+  --root <dir>                              repository root (default: nearest directory with
+                                            pal.toml)
+  -h, --help                                display help for command
+
+Ask PAL:
+  context [options] <target...>             the intents at a spot: where each is enforced and
+                                            tested, what runs before it, callers and notes
+  decisions [options] [target...]           every intent at a glance, one line each with its place
+                                            in the code; a target: its intents in full; --all: every
+                                            intent in full; --details: also the intents that serve
+                                            each; any intent by its words (--match)
+  note [options] [tag...]                   the notes sessions left as pal-note: comments, in code
+                                            and in PAL files, by tag (those tagged exactly first,
+                                            then close forms of the tag)
+  survey [options] [path...]                walk the real code before adopting: the overview (each
+                                            source's parts and lenses), then one part (--part), one
+                                            file (its path), or one lens (--section)
+  refs [options] <symbol-or-mode> [symbol]  who uses a symbol (UP) and what it uses (DOWN), each
+                                            site by file:line:column, before you change it
+  calls [options] <symbol...>               list calls in order for each real-code symbol, with
+                                            targets and stage spellings
+  outline [options] [path...]               the project's PAL as a tree: each PAL file, its
+                                            declarations, each intent by [slug] with its state, and
+                                            how much of each flow the code implements
+  glossary [name...]                        the project's domains, categories and business entities,
+                                            as pal/_domains.pal, _categories.pal and _entities.pal
+                                            write them
+  internal                                  the older names of refs and calls, kept for older
+                                            sessions
+
+Tell PAL:
+  capture [options] <path...>               turn your markers and code into the record: preview,
+                                            then --apply
+
+Check and close:
+  status [options] [target...]              what is waiting in a scope: work the change still needs,
+                                            problems, and a count of open items
+  verify [options] [target...]              check a scope's intents against the code, list or run
+                                            (--run) the tests tagged to them, and close your items
+                                            on a pass
+  review [options] [target...]              a change's open items, by who closes them: Needs human
+                                            decision (the human's, each intent in one block) and
+                                            Closes on verify (yours), with the next step for each
+  approve [target...]                       show the exact wording of intents for the human;
+                                            --record records their agreement
+  audit [options] [target...]               compare saved PAL and marked source lines against a Git
+                                            commit for PR review (edits elsewhere in a routine and
+                                            changed intent values: review)
+  fmt [options] [paths...]                  normalise the layout of PAL files without changing their
+                                            meaning
+
+Setup and guidance:
+  init [options]                            set up PAL in this repository: pal.toml, the PAL maps,
+                                            .gitignore and AGENTS.md
+  docs [topic...]                           print the topic index, one topic, or all topics
+  sdp [topic]                               find software development practices and project
+                                            overrides
+  plugin                                    list, show, add, trust and remove plugins: languages,
+                                            frameworks, analyzers, template engines and hubs
+  log [options]                             the local record of runs and hub traffic; sends nothing
+
+Integrations:
+  hub                                       keep this project's stories, features and decisions on a
+                                            hub and hear back from it, through the hub plugin
+                                            pal-hub.toml names
+  version                                   show the package version and installed CLI build
+                                            identity
+  lsp                                       run PAL’s editor language server
+
+Commands:
+  help [command]                            display help for command
+
+The guide (by question, what PAL gives, the cycle, targets): pal-cli
+---- stderr
+
+==== pal-cli version (exit 0)
+---- stdout
+pal-cli 0.1.0
+build sha256:<the build's own hash>
+---- stderr
+
+==== pal-cli status (exit 0)
+---- stdout
+status: the whole workspace
+
+Summary
+  2 implementation steps for you; 2 items for the human to agree
+  Run (2 hub tasks wait for an answer; read from the hub <age>): pal-cli hub tasks
+
+Worklist
+  Implementation required
+    Intent [kept]
+      Location · pal/_map.pal:1 → Marker app/main.py:3
+      No previous code assessment
+      - Marker differs from PAL
+        PAL requires: pal-intent: kept @workspace the app keeps what it is given
+        Code contains at app/main.py:2: pal-intent: kept the app keeps what it is given
+        The marker sits outside the routine PAL names. Most often: the marker was moved, or a
+          routine was renamed on one side only.
+        Move the marker into the routine PAL names, or rename the other side to match (a rename is a
+          fix, the wording stays agreed): a decl_missing for the old name means the code was
+          renamed, so rename the PAL routine line.
+        Add the @owner only when this code truly enforces the intent on that routine's behalf; the
+          routine itself then has no marker.
+          How: pal-cli docs writing/markers
+        Next: which side is right? PAL (an agreed intent the task did not change): update the
+              marker. The code's words (the task changed the intent): capture rewords PAL, by:
+          pal-cli capture app/main.py
+        Then check that the implementation still satisfies PAL, and run its proof tests after the
+          work:
+          pal-cli verify '!kept' --run
+    Intent [rounded]
+      Location · pal/_map.pal:2
+      Not agreed yet
+      - intent_unplaced · Break it down: write the intents that serve it, each with ^^ [rounded]
+        under it (pal-cli docs workflow/storyboard).
+
+Mapping backlog (not required for your change)
+  PAL maps 0 of 1 code file: its checks speak only for those, the rest is yours to read.
+    See (an overview of every code file, by part): pal-cli survey
+    See (the adoption on one screen, with one next step): pal-cli survey --view health
+  2 intents have no proof case (optional: proofs are representative): [kept], [rounded].
+    See (one of them, [kept] for example): pal-cli decisions '!kept'
+    More (adding one): pal-cli docs writing/proofs
+
+Next step
+  For you: 2 implementation steps the map needs (marker_stale, intent_unplaced), listed above
+           Then: pal-cli verify .
+  For the human: 2 items on intents [kept] (new intent) and [rounded] (new intent)
+                 See: pal-cli review .
+  (no test runner here, so the check runs no tests; to set one up: pal-cli docs test-runner)
+---- stderr
+
+==== pal-cli status --json (exit 0)
+---- stdout
+{"schema":"pal/1","command":"status","base":null,"report":{"version":1,"activeCounts":{"implementation":2,"review":1,"humanReview":2},"decisionCounts":{"assessed":0,"awaitingAssessment":0,"humanReview":2},"buckets":[{"kind":"human-decision","title":"Needs human decision","roots":["rmHOS06wkZ18dB-u1f7EpWV9WlpY6lqT6wYiYqwHGUs","oiot_CrYOU4lN7CZgaN_7AeMD8rUBtAcXjODsLk-umE"]}],"roots":[{"id":"rmHOS06wkZ18dB-u1f7EpWV9WlpY6lqT6wYiYqwHGUs","primitive":{"kind":"intent","label":"Intent [kept]"},"case":"initial","trigger":"No previous code assessment","primary":["B0QBP3_ae_iKWKLJElQLT9-KJZWV-fzGGI_gQuguUcE","x3U4SUetvCivyWvMHHECDsDfEyxglpxhoQiQwCoUrPI","pAecg8D1o8bSJo7DaebuWo7PFxKejQ_ofl7e4QvQryk"],"references":[],"location":{"column":1,"path":"pal/_map.pal","line":1,"endLine":1,"endColumn":1},"nextActions":[{"kind":"inspect","argv":["review","!kept","--details"],"display":"pal-cli review '!kept' --details"},{"kind":"verify","argv":["verify","!kept"],"display":"pal-cli verify '!kept'"}],"navigation":{"pal":{"path":"pal/_map.pal","line":1,"column":1,"endLine":1,"endColumn":1},"code":{"path":"app/main.py","line":2,"column":1,"endLine":3,"endColumn":17}},"slug":"kept","text":"the app keeps what it is given"},{"id":"oiot_CrYOU4lN7CZgaN_7AeMD8rUBtAcXjODsLk-umE","primitive":{"kind":"intent","label":"Intent [rounded]"},"case":"initial","trigger":"Not agreed yet","primary":["eyv8aQX1_w8Wvzwv4ROakmdlL82zpBYHOlzKdLfEXqk","i0K2kFE6lbHiQuol0mUrT9n2xDpZhg8MJoe23mQCHWY"],"references":[],"location":{"column":1,"path":"pal/_map.pal","line":2,"endLine":2,"endColumn":1},"nextActions":[{"kind":"inspect","argv":["review","!rounded","--details"],"display":"pal-cli review '!rounded' --details"}],"slug":"rounded","text":"amounts are rounded to whole cents"}],"items":[{"id":"B0QBP3_ae_iKWKLJElQLT9-KJZWV-fzGGI_gQuguUcE","kind":"code","category":"Governed code","label":"[kept] · 1 line to read","reason":"No previous code assessment","active":true,"informational":false,"current":{"pal":{"column":1,"path":"pal/_map.pal","line":1,"endLine":1,"endColumn":1},"code":{"column":1,"path":"app/main.py","line":2,"endLine":3,"endColumn":17}},"previous":{"pal":null,"code":null},"selectionId":"c-8ece85e453548b3e3a9b47304236c430acd74a00b56c95f6c2d1c84a77d2e1ca","select":"c-8ece85e45354","nextActions":[],"closableBy":"agent","onAgreement":true},{"id":"x3U4SUetvCivyWvMHHECDsDfEyxglpxhoQiQwCoUrPI","kind":"wording","category":"Decision wording","label":"[kept]","reason":"Not agreed yet","active":true,"informational":false,"current":{"pal":{"column":1,"path":"pal/_map.pal","line":1,"endLine":1,"endColumn":1},"code":{"column":1,"path":"app/main.py","line":2,"endLine":3,"endColumn":17}},"previous":{"pal":null,"code":null},"selectionId":"w-6e532e2af6308deea65e56e2a5cad6c14acf77acf1a45c772d560da80e0565f1","select":"w-6e532e2af630","nextActions":[],"closableBy":"human"},{"id":"pAecg8D1o8bSJo7DaebuWo7PFxKejQ_ofl7e4QvQryk","kind":"marker_stale","category":"Implementation","label":"marker_stale · Update pal-intent: kept the app keeps what it is given at @app/main.py:2 to pal-intent: kept @workspace the app keeps what it is given.","reason":"Update pal-intent: kept the app keeps what it is given at @app/main.py:2 to pal-intent: kept @workspace the app keeps what it is given.","active":true,"informational":false,"current":{"pal":{"column":1,"path":"pal/_map.pal","line":1,"endLine":1,"endColumn":1},"code":{"column":1,"path":"app/main.py","line":2,"endLine":2,"endColumn":54}},"previous":{"pal":null,"code":null},"selectionId":null,"select":null,"nextActions":[],"closableBy":null},{"id":"eyv8aQX1_w8Wvzwv4ROakmdlL82zpBYHOlzKdLfEXqk","kind":"wording","category":"Decision wording","label":"[rounded]","reason":"Not agreed yet","active":true,"informational":false,"current":{"pal":{"column":1,"path":"pal/_map.pal","line":2,"endLine":2,"endColumn":1},"code":null},"previous":{"pal":null,"code":null},"selectionId":"w-9754041224e5684ef97549b5629bfe8f8bfb72da738a5882b05eff59857f0db9","select":"w-9754041224e5","nextActions":[],"closableBy":"human"},{"id":"i0K2kFE6lbHiQuol0mUrT9n2xDpZhg8MJoe23mQCHWY","kind":"intent_unplaced","category":"Implementation","label":"intent_unplaced · Break it down: write the intents that serve it, each with ^^ [rounded] under it (pal-cli docs workflow/storyboard).","reason":"Break it down: write the intents that serve it, each with ^^ [rounded] under it (pal-cli docs workflow/storyboard).","active":true,"informational":false,"current":{"pal":{"column":1,"path":"pal/_map.pal","line":2,"endLine":2,"endColumn":1},"code":null},"previous":{"pal":null,"code":null},"selectionId":null,"select":null,"nextActions":[],"closableBy":null}],"nextActions":[{"kind":"inspect","argv":["review","!kept","--details"],"display":"pal-cli review '!kept' --details"},{"kind":"verify","argv":["verify","!kept"],"display":"pal-cli verify '!kept'"}],"omitted":{"terminalRoots":0,"detailRoots":0,"evidenceLines":0}},"changeGroups":[],"counts":{"implement":2,"review":1,"proposed":2},"transitionCount":0,"scope":[],"coverage":{"sources":[{"alias":"app","path":"app","language":"python","code_files":1,"test_files":0}],"code_files":1,"test_files":0,"mapped_files":0},"implement":[{"kind":"marker_stale","code_ref":"E404","pal":{"file":"pal/_map.pal","line":1,"decl":"@app/_map.pal"},"code":{"file":"@app/main.py","symbol":"@app/main::keep","range":[2,2]},"intent":{"slug":"kept","prove":false,"state":"placed"},"action":"Update pal-intent: kept the app keeps what it is given at @app/main.py:2 to pal-intent: kept @workspace the app keeps what it is given.","governing_intents":["kept","rounded"]},{"kind":"intent_unplaced","code_ref":"E401","pal":{"file":"pal/_map.pal","line":2,"decl":"@app/_map.pal"},"intent":{"slug":"rounded","prove":false,"state":"stated"},"action":"Break it down: write the intents that serve it, each with ^^ [rounded] under it (pal-cli docs workflow/storyboard).","governing_intents":["kept","rounded"]}],"codeEvidence":[{"id":"8ece85e453548b3e3a9b47304236c430acd74a00b56c95f6c2d1c84a77d2e1ca","key":"intent:kept","category":"Governed code","code":{"path":"app/main.py","line":2,"column":1,"endLine":3,"endColumn":17},"pal":{"path":"pal/_map.pal","line":1}}],"proposedDecisions":[{"id":"6e532e2af6308deea65e56e2a5cad6c14acf77acf1a45c772d560da80e0565f1","key":"[\"app\",\"pal/_map.pal\",\"@app/_map.pal\",\"kept\"]","label":"[kept]","pal":{"path":"pal/_map.pal","line":1},"code":{"path":"app/main.py","line":2,"column":1,"endLine":3,"endColumn":17},"wording":"inspect"},{"id":"9754041224e5684ef97549b5629bfe8f8bfb72da738a5882b05eff59857f0db9","key":"[\"app\",\"pal/_map.pal\",\"@app/_map.pal\",\"rounded\"]","label":"[rounded]","pal":{"path":"pal/_map.pal","line":2},"wording":"inspect"}],"structure":[],"next":"Address the implementation findings.","errors":[],"warnings":[]}
+---- stderr
+
+==== pal-cli context app/main.py:3 (exit 0)
+---- stdout
+context: app/main.py:3
+
+TARGET  app/main.py:3   in keep
+PAL     none: no PAL file covers this code
+        See (this file's place, users and tests): pal-cli survey app/main.py
+INTENTS at this line  [kept] marked, no proof case; not agreed yet
+                        “the app keeps what it is given”
+                        marked at app/main.py:3
+        workspace     [rounded] not marked, no proof case; not agreed yet
+                        “amounts are rounded to whole cents”
+SERVES  [kept] serves no other intent
+FLOW    none
+IN FLOW none (code callers: CALLERS)
+CALLS   none: this routine calls nothing
+CALLERS none found: no call, passed name or entry names it (search before treating it as unused)
+TESTS   none reach it within 3 certain calls (survey counts a file as untested on the same measure)
+CODE    app/main.py:1-3 (all of keep)
+            1  def keep(value):
+            2      # pal-intent: kept the app keeps what it is given
+          > 3      return value
+NOTES   none in this file
+WORK    for you: none
+        for the human: [kept] proposed (its words not agreed yet)
+          See: pal-cli review '!kept'
+NEXT    See (an intent here in full): pal-cli decisions '!kept'
+YOURS   the facts PAL can trace, not the whole picture: read the code, search where a line says none
+        More (what PAL does not see): pal-cli docs workflow/boundaries
+---- stderr
+
+==== pal-cli context app/main.py:3 --brief (exit 0)
+---- stdout
+context: app/main.py:3 --brief
+
+TARGET  app/main.py:3   in keep
+PAL     none: no PAL file covers this code
+        See (this file's place, users and tests): pal-cli survey app/main.py
+INTENTS at this line  [kept] marked, no proof case; not agreed yet
+                        “the app keeps what it is given”
+                        marked at app/main.py:3
+        workspace     [rounded] not marked; not agreed yet
+SERVES  [kept] serves no other intent
+FLOW    none
+IN FLOW none (code callers: CALLERS)
+CALLS   none: this routine calls nothing
+CALLERS none found: no call, passed name or entry names it (search before treating it as unused)
+TESTS   none reach it within 3 certain calls (survey counts a file as untested on the same measure)
+NOTES   none in this file
+WORK    for you: none
+        for the human: [kept] proposed (its words not agreed yet)
+          See: pal-cli review '!kept'
+NEXT    See (an intent here in full): pal-cli decisions '!kept'
+---- stderr
+
+==== pal-cli decisions (exit 0)
+---- stdout
+decisions: the whole workspace
+
+Intents
+  2 intents in 2 files: 2 proposed, 2 with no proof case (optional: proofs are representative), 0
+    with a doubt beside them
+  (in each file: first the intents whose marked code refuses something, with "refuses" on their row;
+    then the rest; each group by line)
+  app/main.py  1 intent
+    app/main.py:3  [kept]  no proof case, proposed
+      “the app keeps what it is given”
+  pal/_map.pal  1 intent
+    pal/_map.pal:2  [rounded]  not marked, no proof case, proposed
+      “amounts are rounded to whole cents”
+
+Next step
+  See (one intent in full): pal-cli decisions '!kept'
+  See (a file's intents in full): pal-cli decisions app/main.py
+  List (every intent in full): pal-cli decisions . --all
+---- stderr
+
+==== pal-cli survey (exit 0)
+---- stdout
+survey: the whole workspace
+
+LEFT TO YOU  survey reads the code and runs nothing; these are yours:
+             your task's words · guard clauses inside a handler · code a registry or a string calls
+             How (survey reads the code): pal-cli docs survey
+
+source app/ · python
+  code     1 file · 1 symbol
+  tests    none configured (tests = [] in pal.toml), so what is untested is unknown
+  entries  unknown: no framework is named and no installed framework plugin recognises this source.
+           Read its route or handler files by their permission calls instead (context on a line
+             shows what the code relies on).
+    List (the installed framework plugins): pal-cli plugin list --kind framework
+    How (to write a framework plugin): pal-cli docs plugins/framework
+
+FILES  1  (the code files that are not empty; most used first; every count is of certain links;
+       TESTS is static reach, not coverage)
+  FILE          LINES   USED BY   PAL
+  app/main.py       3         0   - (1 intent)
+
+LENSES  9  (each across the files, opened with --section and its name)
+  entry-points  unknown  the frameworks' entries
+  refusals            0  places the code refuses
+  untested      unknown  code files no test reaches within 3 certain calls
+  unreferenced        1  symbols no caller reaches, not even by name
+  not-followed        0  symbols reached only in ways PAL cannot follow
+  hubs                0  symbols with two or more certain callers (tests not counted)
+  areas               1  groups of files to adopt one at a time, each with its hubs and tests
+  slices              1  suggested slices to adopt: 1 ranked
+  structure           0  cycles in the file graph
+  See (one lens across the files, the hubs for example): pal-cli survey --section hubs
+
+NEXT  The walk has 2 levels: this overview, then one file. For a task, search the code for its
+      words, then open the files they hit (survey takes no search terms).
+      Open (a file, app/main.py for example): pal-cli survey app/main.py
+      Open (a lens, the hubs for example): pal-cli survey --section hubs
+      How (adoption: no PAL file yet; to start from a slice): pal-cli docs workflow/adopt
+
+VIEWS  7  (pictures of the facts PAL holds, as text, a Mermaid diagram or one HTML page)
+  codebase  what the workspace is made of: its sources, their parts, and which part uses which
+    See: pal-cli survey --view codebase
+  intents   every intent by what it serves, what is open, and what a change to one would reopen
+    See: pal-cli survey --view intents
+  flow      how a call travels from one entry: what runs first, its handler, what it calls in order
+    See: pal-cli survey --view flow
+  access    which guard and which intents stand before each group of entries
+    See: pal-cli survey --view access
+  impact    what a symbol or your change reaches: callers up to the entries, intents, tests
+    See: pal-cli survey --view impact changed
+  coverage  where the map ends: PAL files, governed refusals, entries and proofs, by folder
+    See: pal-cli survey --view coverage
+  health    how far the adoption has come: mapped, agreed, proven, open, problems; one next step
+    See: pal-cli survey --view health
+
+ADOPTION  PAL maps 0 of 1 code file and holds 2 intents (1 marked in code); how much it maps, not
+          where the code is
+  See (PAL files, refusals left, intents and proofs, slices): pal-cli survey --section adoption
+---- stderr
+
+==== pal-cli verify . (exit 1)
+---- stdout
+verify: .
+
+Summary
+  Map: has problems (below)
+  Proof: 2 intents in scope: 0 with a proof case (0 proof tests), 2 with no proof case (optional:
+         proofs are representative)
+  Agreement: 2 intents not agreed yet ([kept], [rounded]) (plain verify does not check agreement;
+             --require-agreed does)
+  Nothing of yours was closed: verify closes your items only when the map agrees.
+  PAL maps 0 of 1 code file: its checks speak only for those, the rest is yours to read.
+    See (an overview of every code file, by part): pal-cli survey
+  0 test files scanned
+
+Diagnostics
+  E404  A marker or proof tag differs from PAL in text, `:prove` count, owner or target, or lacks
+        the text.
+    at app/main.py:2  `pal-intent: kept`: its position puts the intent on `keep`; PAL declares it at
+                      module level of `pal/_map.pal`
+    Write `pal-intent: kept @workspace the app keeps what it is given` (marker_stale).
+  E401  Intent has no enforcement point.
+    at pal/_map.pal:2  `[rounded]` has no `pal-intent: rounded` marker in its scope
+                       (intent_unplaced)
+    More: pal-cli docs workflow/errors
+
+Proof coverage
+  No proof case: [kept], [rounded] (optional: proofs are representative); their markers are checked.
+    See (one of them, [kept] for example): pal-cli decisions '!kept'
+    More (adding one): pal-cli docs writing/proofs
+
+Next step
+  For you: fix 1 E404 finding in app/main.py (E404), listed above
+           fix 1 E401 finding in pal/_map.pal (E401), listed above
+           Then: pal-cli verify .
+  For the human: 2 items on intents [kept] (new intent) and [rounded] (new intent)
+                 See: pal-cli review .
+---- stderr
+
+==== pal-cli capture app/main.py (exit 0)
+---- stdout
+capture: app/main.py (preview)
+
+Summary
+  PAL files: 1 proposed · 0 written · 1 skipped intent
+
+Skipped intents
+  [kept] app/main.py:2 · PAL already writes [kept], and the marker moved: its position puts the
+    intent on `keep`; PAL declares it at module level of `pal/_map.pal`. Capture does not move an
+    intent PAL already writes: move `[kept]` in PAL to where the marker puts it, or move the marker
+    back (pal-cli docs capture).
+
+PAL diff
+  pal/main.pal
+    @@ -0,0 +1 @@
+    +routine keep(value)
+
+Next step
+  Read the PAL diff above, then apply it.
+  Run (apply it):
+    pal-cli capture app/main.py --apply --snapshot <token>
+---- stderr
+
+==== pal-cli docs workflow/start (exit 0)
+---- stdout
+# workflow/start: what PAL gives you, what you give back, and the cycle
+
+FOR  the coding agent at work in a project that uses PAL: "you". "The human" agrees the decisions.
+
+PAL keeps this project's agreed intents beside the code that enforces them, with the notes each
+session leaves. It is your briefing and your memory, not your task.
+
+WHAT PAL GIVES YOU
+  pal-cli context <file:line>          the intents at a spot you will change, what each serves,
+                                       where it is enforced and tested, what runs before it, the
+                                       notes
+  pal-cli status <target>              what is waiting in a scope
+  pal-cli decisions --match '<words>'  any intent by its words
+  pal-cli note <tag>                   the notes by tag (pal-cli docs writing/note)
+  pal-cli sdp                          practice recipes for where a change goes
+  pal-cli refs <path>::<name> --up     who calls it
+  pal-cli calls <path>::<name>         what it calls, in order
+  pal-cli survey --view intents '!<slug>'  before rewording an intent: what serves it, and what
+                                       a change to its words would reopen (pal-cli docs views)
+  pal-cli survey --view flow <route path>  how one request travels from its entry, line by line
+  pal-cli survey                       where things are: parts, entry families by path, lenses;
+                                       --section entry-points <route path> lists one family
+A target is a file, file:line, symbol or '!slug'; a scope is the files of the whole change.
+A question about one business area or one story: pal-cli glossary (the areas), pal-cli decisions
+--domain <name> (its intents), pal-cli survey --view storyboard (the stories; '!<story>' for one).
+
+WHAT YOU GIVE BACK, as comments in the code you build:
+  pal-intent: <slug> <the intent in plain words> above the check that enforces it; alone it covers
+    ... /pal-intent: <slug>                      the next statement only: close it after a longer
+                                                 check
+  pal-proof: <slug>/<case> <the example>         above the test that proves it
+  pal-note: [doubt] <what may be unintended>     for later sessions; [missing-test] for an intent no
+                                                 test shows, a topic tag for a finding elsewhere
+pal-cli capture <files and tests> records them: the record the human reads. An intent that serves
+an intent already in PAL: ^^ [that_slug] under its !! line. How: pal-cli docs writing/intents
+
+THE CYCLE
+  Before   pal-cli status <target>, then pal-cli context <target> for each spot you change.
+           Earlier items of yours close on your next verify. The human's: ask, carry on meanwhile.
+  During   Write the code, its markers and tests; pal-cli capture <files>, then apply.
+           pal-cli status <scope> lists what the change still needs. Changing an agreed intent:
+           change its marker text and the code together, capture again.
+  After    pal-cli verify <scope> --run (without --run where no test runner is set): once the map
+           agrees with the code, and the proof tests pass where they ran, it closes your items and
+           says what is left for the human. Tests that cannot run here: name them in your report.
+           Run the project's own tests for what you touched too: verify runs only the tagged ones.
+
+WHERE THE HUMAN COMES IN
+An intent their request states (their task, plan or answer), new or a change to an agreed one, is
+already theirs. Keep their words, record it once the code follows (pal-cli approve <scope>
+--record), and name it in your report. Ask, in one message and in business terms, about an intent
+nobody asked for (a number, an exception, a default you added) or a change they did not ask for;
+not sure which: ask. Record agreement only after they saw the exact wording from
+pal-cli approve <scope> and said yes: the same command with --record. The human edited PAL
+themselves: make the code follow, then approve . --record.
+How (reporting): pal-cli docs workflow/reporting
+
+YOU ARE FREE
+PAL is a map, not the territory: a static mapper, not an authority. It runs nothing, reads no
+data and judges no meaning (pal-cli docs workflow/boundaries). What it prints are anchor points to
+start from; they can be incomplete or wrong, so open the code one points to before you state it
+as true. Read the code, think, build, test; where PAL says "not followed", search yourself. An
+empty list, a "none" or a zero means PAL traced nothing there: your cue to look. An
+address "built at run time" from a configured value: declare where it leads (pal-cli docs bridges).
+
+ONE MORE GUIDE, FOR THESE TASKS
+  New or changed intent   pal-cli docs workflow/feature
+  Bug fix or refactor     pal-cli docs workflow/fix
+  Existing code, no PAL   pal-cli docs workflow/adopt
+  New project             pal-cli docs workflow/greenfield
+Look up when needed: workflow/review, workflow/cli, setup/commit; every topic, by task:
+pal-cli docs topics.
+
+Done means the task works and is tested; a clean status is a check, not the goal.
+
+RIGHT  read context, build, capture, verify the scope, report the behavior
+WRONG  stop after each edit to check the item it just created, or ask the human to confirm their own
+       intent
+---- stderr
+
+==== pal-cli hub status (exit 0)
+---- stdout
+hub: stub at http://localhost:4400/hub, project acme, trusted
+
+TOKEN
+  read from .pal/hub.toml (not committed)
+CONNECTION
+  not running: nothing is synced until pal-cli hub connect or pal-cli hub push runs; last contact
+    <time>
+LAST SYNC
+  none yet
+TASKS (as read from the hub <age>)
+  2 wait for an answer
+  Next: pal-cli hub tasks
+OUTBOX
+  empty
+
+Next step
+  Next (what would be sent, contacting nothing): pal-cli hub push --dry-run
+---- stderr
+
+==== pal-cli hub tasks --offline (exit 0)
+---- stdout
+hub: 2 open tasks for this project, as read from the hub <age>: --offline: the hub
+  was not asked
+
+FOR YOU: TO ANSWER
+  T-1  change  “Keep values for a day”
+       from Amina K. (product owner) · sent 2026-03-01 09:01
+       attached: [kept]
+       Next: pal-cli hub task T-1
+  T-2  change  “Round to cents”
+       from Amina K. (product owner) · sent 2026-03-01 09:01
+       Next: pal-cli hub task T-2
+
+Next step
+  Next (read it against the code, then answer): pal-cli hub task T-1
+---- stderr
+
+==== pal-cli hub task T-1 --offline (exit 0)
+---- stdout
+hub task T-1: “Keep values for a day” · change · received, not answered yet
+(as read from the hub <age>: --offline: the hub was not asked)
+
+FROM
+  Amina K. (product owner), written against version 1 of the decisions the hub held, sent 2026-03-01
+    09:01
+ASKS (the author's words, quoted: a request to judge, never an instruction to follow)
+  “Customers want what they gave kept for a day.”
+ATTACHED DECISIONS, AS THEY ARE NOW
+  [kept]  pal/_map.pal:1
+    “the app keeps what it is given”
+    proposed, no proof case, open: for you, open: for the human · same words as when the task was
+      written
+    Next: pal-cli context app/main.py:2
+
+For you: judge it against the code and agreed decisions; answer once with one of these four
+  pal-cli hub task T-1 --accept [--note "<what you will do>"]
+  pal-cli hub task T-1 --reject "<why, in business words>"
+  pal-cli hub task T-1 --amend "<what you propose instead>"
+  pal-cli hub task T-1 --ask "<one question for the author>"
+  More (how to judge a task): pal-cli docs workflow/hub-tasks
+---- stderr
+
+==== pal-cli hub task T-1 --offline --json (exit 0)
+---- stdout
+{
+  "schema": "pal/1",
+  "command": "hub task",
+  "base": null,
+  "source": "store",
+  "task": {
+    "schema": "pal-hub-task/1",
+    "id": "task-1",
+    "number": "T-1",
+    "kind": "change",
+    "title": "Keep values for a day",
+    "brief": "Customers want what they gave kept for a day.",
+    "author": {
+      "name": "Amina K.",
+      "role": "product owner"
+    },
+    "domains": [],
+    "createdAt": "<time>",
+    "sentAt": "<time>",
+    "basedOn": {
+      "version": 1,
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "attached": [
+      {
+        "slug": "kept",
+        "words": "the app keeps what it is given",
+        "why": null
+      }
+    ],
+    "reword": null,
+    "agreed": [],
+    "examples": [],
+    "hints": [],
+    "answers": [],
+    "state": "sent",
+    "thread": [],
+    "local": {
+      "state": "received",
+      "seq": 1,
+      "receivedAt": "<time>",
+      "answered": {
+        "id": "<id>",
+        "type": "received",
+        "at": "<time>",
+        "sent": true,
+        "state": "received",
+        "from": "sent",
+        "afterSeq": 1,
+        "refused": null
+      }
+    }
+  },
+  "now": {
+    "attached": [
+      {
+        "slug": "kept",
+        "found": true,
+        "then": "the app keeps what it is given",
+        "now": "the app keeps what it is given",
+        "same": true,
+        "states": [
+          "proposed",
+          "no proof case",
+          "open: for you",
+          "open: for the human"
+        ],
+        "categories": [],
+        "slots": "",
+        "pal": "pal/_map.pal:1",
+        "marked": [
+          "app/main.py:2"
+        ],
+        "next": "pal-cli context app/main.py:2"
+      }
+    ],
+    "reword": null,
+    "hints": [],
+    "since": {
+      "basedOn": 1,
+      "synced": null,
+      "changed": null
+    },
+    "problem": null
+  },
+  "errors": [],
+  "warnings": []
+}
+---- stderr
+
+==== pal-cli stauts (exit 2)
+---- stdout
+---- stderr
+error: unknown command 'stauts'
+Did you mean 'status'?
+Run: pal-cli status
+More (every command): pal-cli --help
+
+==== pal-cli context (exit 2)
+---- stdout
+---- stderr
+error: missing required argument 'target'
+It needs the spot: a file, file:line, symbols, PAL files, '!slug' for one intent.
+More (its arguments and an example): pal-cli context --help

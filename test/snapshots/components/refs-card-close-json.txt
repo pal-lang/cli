@@ -1,0 +1,65 @@
+$ pal-cli refs frontend/src/card.component.ts::CardComponent.close --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "refs",
+  "base": null,
+  "symbol": {
+    "id": "@web/card.component::CardComponent.close",
+    "file": "@web/card.component.ts",
+    "range": [
+      12,
+      14
+    ]
+  },
+  "mode": "v",
+  "up": {
+    "total": 1,
+    "certain": 1,
+    "name_only": 0,
+    "truncated": 0,
+    "files": [
+      {
+        "file": "@web/card.component.html",
+        "count": 1,
+        "symbols": [
+          {
+            "id": "@web/card.component.html#event:3:20",
+            "origin": {
+              "kind": "event",
+              "label": "(click)",
+              "position": {
+                "line": 3,
+                "col": 20
+              }
+            },
+            "lines": [
+              3
+            ],
+            "match": "certain",
+            "sites": [
+              {
+                "file": "@web/card.component.html",
+                "line": 3,
+                "col": 20,
+                "kind": "event",
+                "match": "certain"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "down": {
+    "total": 0,
+    "certain": 0,
+    "name_only": 0,
+    "truncated": 0,
+    "files": []
+  },
+  "errors": [],
+  "warnings": []
+}
+--- stderr

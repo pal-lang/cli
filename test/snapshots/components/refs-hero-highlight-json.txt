@@ -1,0 +1,65 @@
+$ pal-cli refs frontend/src/hero.component.ts::HeroComponent.highlight --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "refs",
+  "base": null,
+  "symbol": {
+    "id": "@web/hero.component::HeroComponent.highlight",
+    "file": "@web/hero.component.ts",
+    "range": [
+      16,
+      18
+    ]
+  },
+  "mode": "v",
+  "up": {
+    "total": 1,
+    "certain": 1,
+    "name_only": 0,
+    "truncated": 0,
+    "files": [
+      {
+        "file": "@web/hero.component.ts",
+        "count": 1,
+        "symbols": [
+          {
+            "id": "@web/hero.component.ts#event:6:85",
+            "origin": {
+              "kind": "event",
+              "label": "(mouseenter)",
+              "position": {
+                "line": 6,
+                "col": 85
+              }
+            },
+            "lines": [
+              6
+            ],
+            "match": "certain",
+            "sites": [
+              {
+                "file": "@web/hero.component.ts",
+                "line": 6,
+                "col": 85,
+                "kind": "event",
+                "match": "certain"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "down": {
+    "total": 0,
+    "certain": 0,
+    "name_only": 0,
+    "truncated": 0,
+    "files": []
+  },
+  "errors": [],
+  "warnings": []
+}
+--- stderr

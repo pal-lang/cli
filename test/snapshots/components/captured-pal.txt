@@ -1,0 +1,2 @@
+routine increment()
+  !! [count_step] the count grows by one per click

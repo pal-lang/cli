@@ -1,0 +1,76 @@
+{
+  "name": "@pal-lang/cli",
+  "version": "0.1.0",
+  "description": "pal-cli: the PAL command-line tool and language server. Maps PAL decisions to real code.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pal",
+    "pal-lang"
+  ],
+  "homepage": "https://getpal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pal-lang/cli.git"
+  },
+  "bugs": "https://github.com/pal-lang/cli/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "pal-cli": "dist/src/cli/main.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./kit": {
+      "types": "./dist/src/language/index.d.ts",
+      "default": "./dist/src/language/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "docs",
+    "templates",
+    "sdp"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/src/cli/main.js', 0o755)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2",
+    "vscode-languageserver-protocol": "^3.18.5"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "ignore": "^7.0.14",
+    "@pal-lang/analyzer-pyright": "0.1.0",
+    "@pal-lang/framework-angular": "0.1.0",
+    "@pal-lang/framework-argparse": "0.1.0",
+    "@pal-lang/framework-fastapi": "0.1.0",
+    "@pal-lang/framework-react": "0.1.0",
+    "@pal-lang/framework-vue": "0.1.0",
+    "@pal-lang/hub-http": "0.1.0",
+    "@pal-lang/lang-python": "0.1.0",
+    "@pal-lang/lang-typescript": "0.1.0",
+    "@pal-lang/tpl-engine-jinja": "0.1.0",
+    "@pal-lang/tpl-engine-jsx": "0.1.0",
+    "@pal-lang/sdk": "0.1.0",
+    "saxes": "^6.0.0",
+    "smol-toml": "^1.9.1",
+    "vscode-languageserver": "^11.0.0",
+    "vscode-languageserver-textdocument": "^1.0.16",
+    "web-tree-sitter": "^0.27.1"
+  }
+}

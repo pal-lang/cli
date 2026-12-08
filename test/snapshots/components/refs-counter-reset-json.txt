@@ -1,0 +1,65 @@
+$ pal-cli refs frontend/src/Counter.vue::reset --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "refs",
+  "base": null,
+  "symbol": {
+    "id": "@web/Counter.vue::reset",
+    "file": "@web/Counter.vue",
+    "range": [
+      12,
+      14
+    ]
+  },
+  "mode": "v",
+  "up": {
+    "total": 1,
+    "certain": 1,
+    "name_only": 0,
+    "truncated": 0,
+    "files": [
+      {
+        "file": "@web/Counter.vue",
+        "count": 1,
+        "symbols": [
+          {
+            "id": "@web/Counter.vue#event:19:19",
+            "origin": {
+              "kind": "event",
+              "label": "@click",
+              "position": {
+                "line": 19,
+                "col": 19
+              }
+            },
+            "lines": [
+              19
+            ],
+            "match": "certain",
+            "sites": [
+              {
+                "file": "@web/Counter.vue",
+                "line": 19,
+                "col": 19,
+                "kind": "event",
+                "match": "certain"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "down": {
+    "total": 0,
+    "certain": 0,
+    "name_only": 0,
+    "truncated": 0,
+    "files": []
+  },
+  "errors": [],
+  "warnings": []
+}
+--- stderr

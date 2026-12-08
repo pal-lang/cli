@@ -1,0 +1,32 @@
+$ pal-cli context frontend/src/Counter.vue:18
+exit 0
+--- stdout
+context: frontend/src/Counter.vue:18
+
+TARGET  frontend/src/Counter.vue:18
+NOTE    line 18 is outside every named routine and marker of this file (top-level code or an unnamed
+        handler): no marker governs it, and an edit here is listed by no review (PAL sees marked
+        code only).
+        A check named by a string here (authorize(user, "update", doc)) is not followed: search for
+          that name.
+        If this line carries an intent, add a marker above it.
+        More (what PAL does not see): pal-cli docs workflow/boundaries
+PAL     none: no PAL file covers this code
+        See (this file's place, users and tests): pal-cli survey frontend/src/Counter.vue
+INTENTS none
+          to add an intent: write // pal-intent: a_slug the intent in words, above the line that
+            enforces it, then capture
+          How: pal-cli docs writing/markers
+MARKERS [count_step] written here, not in PAL yet.
+        See (capture drafts them): pal-cli capture frontend/src/Counter.vue
+        How (capture works): pal-cli docs capture
+FLOW    none
+IN FLOW none
+CALLERS none: this line is in no routine (callers are a routine's users)
+CODE    frontend/src/Counter.vue:18
+          18    <button @click="increment">{{ formatCount(count) }}</button>
+NOTES   none in this file
+WORK    none
+YOURS   the facts PAL can trace, not the whole picture: read the code, search where a line says none
+        More (what PAL does not see): pal-cli docs workflow/boundaries
+--- stderr

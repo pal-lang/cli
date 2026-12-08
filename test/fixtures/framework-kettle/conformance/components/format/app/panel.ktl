@@ -1,0 +1,8 @@
+<code>
+export function bump(): number {
+  return 1;
+}
+</code>
+<view>
+<<on tap -> bump>>
+</view>

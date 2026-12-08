@@ -1,0 +1,34 @@
+$ pal-cli context frontend/src/Counter.vue::increment
+exit 0
+--- stdout
+context: frontend/src/Counter.vue::increment
+
+TARGET  frontend/src/Counter.vue:7   in increment
+PAL     none: no PAL file covers this code
+        See (this file's place, users and tests): pal-cli survey frontend/src/Counter.vue
+INTENTS none
+          to add an intent: write // pal-intent: a_slug the intent in words, above the line that
+            enforces it, then capture
+          How: pal-cli docs writing/markers
+MARKERS [count_step] written here, not in PAL yet.
+        See (capture drafts them): pal-cli capture frontend/src/Counter.vue
+        How (capture works): pal-cli docs capture
+FLOW    none
+IN FLOW none (code callers: CALLERS)
+CALLS   none: this routine calls nothing
+CALLERS 1 user: 1 in code (1 file), 0 in tests
+        (static references: calls, passed names, entries; a name dispatched at run time is not seen)
+          frontend/src/Counter.vue:18  @click  certain
+TESTS   none reach it within 3 certain calls (survey counts a file as untested on the same measure)
+CODE    frontend/src/Counter.vue:7-10
+          7  function increment() {
+          8    // pal-intent: count_step @increment the count grows by one per click
+          9    count.value += 1;
+          10  }
+NOTES   none in this file
+WORK    none
+NEXT    See (what a change to it reaches, up to the entries):
+          pal-cli survey --view impact frontend/src/Counter.vue::increment
+YOURS   the facts PAL can trace, not the whole picture: read the code, search where a line says none
+        More (what PAL does not see): pal-cli docs workflow/boundaries
+--- stderr

@@ -1,0 +1,7 @@
+{
+  "name": "made-up-kettle",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "pal": { "plugin": 1, "kind": "framework", "id": "kettle", "contract": 2, "for": ["typescript", "javascript"], "needs": ["tpl-engine/murmel"] }
+}

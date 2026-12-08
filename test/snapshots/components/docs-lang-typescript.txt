@@ -1,0 +1,69 @@
+$ pal-cli docs lang/typescript
+exit 0
+--- stdout
+# lang/typescript: PAL in TypeScript
+
+What each PAL declaration and stage kind is in TypeScript. Markers use `//`, never block comments.
+
+| PAL | In TypeScript |
+| --- | --- |
+| `routine` | a `function`, a method, or an arrow function assigned to a name |
+| `async routine` | an `async` function, method, or arrow function |
+| `class` | a `class` |
+| `data` | an `interface` or object `type` (TypeScript), or a class with fields |
+| `enum` | an `enum` (TypeScript), or a frozen object of constants |
+| `protocol` | an `interface` (TypeScript) |
+| constant | a module-level `const`: `export const LIMIT = 10` |
+
+| Stage kind | Resolves to |
+| --- | --- |
+| `&name` | the region of `// pal-anchor: name` markers in the mapped function |
+| `name` | a function or name of the covered module; in a class, a sibling method or field |
+| `::name` | a name the module imports, or a symbol of another module of the source |
+| `scope::name` | routine scope: a nested function; class scope: a method or static method; module scope: an exported function |
+| `value.member` | a member of a parameter, an assigned name, or a field: `this.repo.save` |
+
+Imports: relative paths, the `compilerOptions.paths` aliases of the nearest tsconfig.json or
+jsconfig.json (`@/*`; `extends` is not followed), and `export *` barrels.
+Use `tests` globs in pal.toml to include existing `.mjs` and `.cjs` tests; Node `test(...)` counts.
+Test units: vitest or jest `it(...)` and `test(...)` (`.each`, `.only`, `.skip`, `.concurrent`).
+`describe(...)` is a group. In TSX, put markers at statement level, outside JSX.
+
+RIGHT
+```typescript
+export async function register(email, password) {
+  // pal-intent: same_error An existing email gets the same error
+  //   as an invalid email.
+  try {
+    return await auth.signUp(email, password);
+  } catch {
+    throw new RegistrationError("registration failed");
+  }
+}
+```
+
+WRONG
+```typescript
+export async function register(email, password) {
+  /* pal-intent: same_error An existing email … */   // <- a block comment is no marker
+  try {
+    return await auth.signUp(email, password);
+  } catch {
+    throw new RegistrationError("registration failed");
+  }
+}
+```
+
+Vue `.vue` files use the same source language ID. PAL scans inline scripts and script setup.
+Draft mirrors `TodoList.vue` to `TodoList.vue.pal`. Refs can trace inline template bindings to
+exposed script symbols. Use decisions and inspect the template for coverage.
+Read by the Vue framework plugin, preinstalled. More: pal-cli docs framework/vue
+
+React JSX/TSX: `refs` can locate component tags and lexically bound JSX values or event
+handlers. Runtime props and dispatch require project inspection.
+Read by the React framework plugin, preinstalled. More: pal-cli docs framework/react
+
+Angular: `refs` can locate class-member references in literal `@Component` templates and
+same-source `templateUrl` HTML.
+Read by the Angular framework plugin, preinstalled. More: pal-cli docs framework/angular
+--- stderr

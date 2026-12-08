@@ -1,0 +1,31 @@
+$ pal-cli context frontend/src/Counter.vue --json
+exit 0
+--- stdout
+{
+  "schema": "pal/1",
+  "command": "context",
+  "base": null,
+  "target": {
+    "id": "@web/Counter.vue",
+    "file": "@web/Counter.vue",
+    "line": null
+  },
+  "pal": null,
+  "intents": [],
+  "flows": [],
+  "used_by": [],
+  "refs": null,
+  "code": {
+    "file": "@web/Counter.vue",
+    "range": null
+  },
+  "work": [],
+  "comment": "//",
+  "uncaptured": [
+    "count_step"
+  ],
+  "changeGroups": [],
+  "errors": [],
+  "warnings": []
+}
+--- stderr

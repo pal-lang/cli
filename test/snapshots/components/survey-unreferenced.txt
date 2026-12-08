@@ -1,0 +1,20 @@
+$ pal-cli survey --section unreferenced
+exit 0
+--- stdout
+survey: the whole workspace --section unreferenced
+
+source frontend/src/ · typescript
+
+UNREFERENCED  3  (no caller found, not even by name; a registry or runtime may still call it)
+    LINE  SYMBOL
+  frontend/src/TodoList.vue
+      13  frontend/src/TodoList.vue::data
+  frontend/src/format.ts
+       9  frontend/src/format.ts::unusedFormat
+  frontend/src/hero.component.ts
+      20  frontend/src/hero.component.ts::HeroComponent.unusedMember
+
+NEXT  Open (back to the overview): pal-cli survey frontend/src
+      Open (a file, frontend/src/TodoList.vue for example, the first file listed):
+        pal-cli survey frontend/src/TodoList.vue
+--- stderr

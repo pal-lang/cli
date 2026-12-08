@@ -1,0 +1,23 @@
+$ pal-cli status
+exit 0
+--- stdout
+status: the whole workspace
+
+Summary
+  A template handler names nothing (below): fix it before you report
+  Template handler frontend/src/Counter.vue:20 @click calls resetOld, which nothing in this
+    component's script names: renamed or removed? Point it at the current name.
+
+Mapping backlog (not required for your change)
+  PAL maps 1 of 8 code files: its checks speak only for those, the rest is yours to read.
+    See (an overview of every code file, by part): pal-cli survey
+    See (the adoption on one screen, with one next step): pal-cli survey --view health
+  1 intent has no proof case (optional: proofs are representative): [count_step].
+    See (it): pal-cli decisions '!count_step'
+    More (adding one): pal-cli docs writing/proofs
+
+Next step
+  For you: nothing
+  For the human: 1 item on intent [count_step] (new intent)
+                 See: pal-cli review .
+--- stderr

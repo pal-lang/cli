@@ -1,0 +1,7 @@
+{
+  "name": "made-up-murmel",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "pal": { "plugin": 1, "kind": "tpl-engine", "id": "murmel", "contract": 1, "for": ["typescript", "javascript"] }
+}

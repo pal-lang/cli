@@ -1,0 +1,30 @@
+$ pal-cli capture frontend/src/Counter.vue --apply --snapshot <snapshot>
+exit 0
+--- stdout
+capture: frontend/src/Counter.vue (apply)
+
+Summary
+  PAL files: 1 proposed · 1 written · 0 skipped intents
+  No proof case: [count_step] (optional: proofs are representative).
+
+New intents' markers cover
+  (a marker alone: the next statement; more: close with /pal-intent: <slug> after the last line)
+  [count_step] frontend/src/Counter.vue:9 (1 line)
+
+Written files
+  pal/web/Counter.vue.pal
+
+PAL diff
+  pal/web/Counter.vue.pal
+    @@ -0,0 +1,2 @@
+    +routine increment()
+    +  !! [count_step] the count grows by one per click
+
+Next step
+  Applied: 1 PAL file written of 1 proposed.
+  Read the captured PAL as a proposal, then check the map against the code (no test runner here:
+    pal-cli docs test-runner).
+  Run (check the map): pal-cli verify frontend/src/Counter.vue
+  [count_step] serves nothing yet: add ^^ [parent] under it when it belongs to a feature or a story
+    (pal-cli survey --view storyboard).
+--- stderr

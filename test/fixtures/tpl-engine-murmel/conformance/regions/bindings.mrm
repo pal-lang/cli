@@ -1,0 +1,5 @@
+<h1><<print heading>></h1>
+<p <<attr class=tone>>></p>
+<<each row of rows>>
+  <li><<print row.label>></li>
+<<end>>

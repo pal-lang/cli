@@ -1,0 +1,23 @@
+$ pal-cli context frontend/src/App.tsx
+exit 0
+--- stdout
+context: frontend/src/App.tsx
+
+TARGET  frontend/src/App.tsx
+PAL     none: no PAL file covers this code
+        See (this file's place, users and tests): pal-cli survey frontend/src/App.tsx
+INTENTS none
+          to add an intent: write // pal-intent: a_slug the intent in words, above the line that
+            enforces it, then capture
+          How: pal-cli docs writing/markers
+FLOW    none
+IN FLOW none
+CALLERS List (one routine's users and dependencies, App for example):
+          pal-cli refs frontend/src/App.tsx::App
+        (code that asks for a declaration by a name string, such as can(user, "update", doc), is not
+          followed: search for that name)
+NOTES   none in this file
+WORK    none
+YOURS   the facts PAL can trace, not the whole picture: read the code, search where a line says none
+        More (what PAL does not see): pal-cli docs workflow/boundaries
+--- stderr

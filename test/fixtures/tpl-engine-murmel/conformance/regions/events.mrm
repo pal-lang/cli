@@ -1,0 +1,2 @@
+<button <<on tap -> save>>>Save</button>
+<button <<on tap -> remove(7)>>>Remove</button>

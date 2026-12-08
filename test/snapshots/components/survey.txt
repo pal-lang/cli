@@ -1,0 +1,72 @@
+$ pal-cli survey
+exit 0
+--- stdout
+survey: the whole workspace
+
+LEFT TO YOU  survey reads the code and runs nothing; these are yours:
+             your task's words · guard clauses inside a handler · code a registry or a string calls
+             How (survey reads the code): pal-cli docs survey
+
+source frontend/src/ · typescript
+  code     8 files · 24 symbols
+  tests    none configured (tests = [] in pal.toml), so what is untested is unknown
+  not read 1 file (.html 1): no language plugin of this source reads it.
+    List: pal-cli survey --section not-scanned
+  entries  unknown: no framework is named and no installed framework plugin recognises this source.
+           Read its route or handler files by their permission calls instead (context on a line
+             shows what the code relies on).
+    List (the installed framework plugins): pal-cli plugin list --kind framework
+    How (to write a framework plugin): pal-cli docs plugins/framework
+
+FILES  8  (the code files that are not empty; most used first; every count is of certain links;
+       TESTS is static reach, not coverage)
+  FILE                             LINES   USED BY   PAL
+  frontend/src/format.ts              11         2   -
+  frontend/src/actions.ts              7         2   -
+  frontend/src/Button.tsx              3         1   -
+  frontend/src/TodoList.vue           28         0   -
+  frontend/src/hero.component.ts      23         0   -
+  frontend/src/Counter.vue            21         0   - (1 intent)
+  frontend/src/App.tsx                15         0   -
+  frontend/src/card.component.ts      15         0   -
+
+LENSES  9  (each across the files, opened with --section and its name)
+  entry-points  unknown  the frameworks' entries
+  refusals            0  places the code refuses
+  untested      unknown  code files no test reaches within 3 certain calls
+  unreferenced        3  symbols no caller reaches, not even by name
+  not-followed        0  symbols reached only in ways PAL cannot follow
+  hubs                1  symbols with two or more certain callers (tests not counted)
+  areas               7  groups of files to adopt one at a time, each with its hubs and tests
+  slices              7  suggested slices to adopt: 4 ranked, 3 of one shared file or the core
+                         cycle, not ranked
+  structure           0  cycles in the file graph, and its 2 levels
+  See (one lens across the files, the hubs for example): pal-cli survey --section hubs
+
+NEXT  The walk has 2 levels: this overview, then one file. For a task, search the code for its
+      words, then open the files they hit (survey takes no search terms).
+      Open (a file, frontend/src/actions.ts for example): pal-cli survey frontend/src/actions.ts
+      Open (a lens, the hubs for example): pal-cli survey --section hubs
+      See (callers line by line, save for example): pal-cli refs frontend/src/actions.ts::save
+      How (adoption: no PAL file yet; to start from a slice): pal-cli docs workflow/adopt
+
+VIEWS  7  (pictures of the facts PAL holds, as text, a Mermaid diagram or one HTML page)
+  codebase  what the workspace is made of: its sources, their parts, and which part uses which
+    See: pal-cli survey --view codebase
+  intents   every intent by what it serves, what is open, and what a change to one would reopen
+    See: pal-cli survey --view intents
+  flow      how a call travels from one entry: what runs first, its handler, what it calls in order
+    See: pal-cli survey --view flow
+  access    which guard and which intents stand before each group of entries
+    See: pal-cli survey --view access
+  impact    what a symbol or your change reaches: callers up to the entries, intents, tests
+    See: pal-cli survey --view impact changed
+  coverage  where the map ends: PAL files, governed refusals, entries and proofs, by folder
+    See: pal-cli survey --view coverage
+  health    how far the adoption has come: mapped, agreed, proven, open, problems; one next step
+    See: pal-cli survey --view health
+
+ADOPTION  PAL maps 0 of 8 code files and holds no intent yet; how much it maps, not where the code
+          is
+  See (PAL files, refusals left, intents and proofs, slices): pal-cli survey --section adoption
+--- stderr

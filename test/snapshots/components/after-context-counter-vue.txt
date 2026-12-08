@@ -1,0 +1,29 @@
+$ pal-cli context frontend/src/Counter.vue
+exit 0
+--- stdout
+context: frontend/src/Counter.vue
+
+TARGET  frontend/src/Counter.vue
+PAL     pal/web/Counter.vue.pal:1
+        (PAL as written, wrapped to this width: !! an intent, ?? a case of it, ^^ the intents it
+          serves, | a stage, ... code left open)
+          routine increment()
+            !! [count_step] the count grows by one per click
+INTENTS same routine  [count_step] marked, no proof case; not agreed yet
+                        “the count grows by one per click”
+                        marked at frontend/src/Counter.vue:9
+SERVES  [count_step] serves no other intent
+FLOW    none
+IN FLOW none
+CALLERS List (one routine's users and dependencies, increment for example):
+          pal-cli refs frontend/src/Counter.vue::increment
+        (code that asks for a declaration by a name string, such as can(user, "update", doc), is not
+          followed: search for that name)
+NOTES   none in this file
+WORK    for you: none
+        for the human: [count_step] proposed (its words not agreed yet)
+          See: pal-cli review '!count_step'
+NEXT    See (an intent here in full): pal-cli decisions '!count_step'
+YOURS   the facts PAL can trace, not the whole picture: read the code, search where a line says none
+        More (what PAL does not see): pal-cli docs workflow/boundaries
+--- stderr
