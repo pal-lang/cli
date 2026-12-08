@@ -345,7 +345,7 @@ test("plugin show describes PAL itself and a preinstalled language; removed comm
   assert.match(run(root, "docs", pal.plugin.topic).stdout, /^# lang\/pal:/);
   const python = run(root, "plugin", "show", "lang", "python");
   assert.equal(python.code, 0, python.stderr);
-  assert.match(python.stdout, /^lang\/python · preinstalled · @pal-lang\/lang-python@0\.1\.0\n[\s\S]*Extensions: \.py\n[\s\S]*More \(topic\): pal-cli docs lang\/python/);
+  assert.match(python.stdout, /^lang\/python · preinstalled · @pal-lang\/lang-python@0\.1\.1\n[\s\S]*Extensions: \.py\n[\s\S]*More \(topic\): pal-cli docs lang\/python/);
   assert.equal(run(root, "plugin", "show", "lang", "unknown").code, 2);
   assert.match(run(root, "lsp", "serve", "--help").stdout, /pal-cli lsp serve/);
   for (const removed of [["serve"], ["cap", "list"], ["language", "list"], ["adapter", "add", "x"], ["adapter", "trust", "x"], ["add", "language", "x"]]) {

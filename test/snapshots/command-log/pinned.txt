@@ -230,7 +230,7 @@ The guide (by question, what PAL gives, the cycle, targets): pal-cli
 
 ==== pal-cli version (exit 0)
 ---- stdout
-pal-cli 0.1.0
+pal-cli 0.1.1
 build sha256:<the build's own hash>
 ---- stderr
 
