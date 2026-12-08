@@ -10,17 +10,17 @@ A decision here means one thing the software must keep true: who may do what, wh
 applies, what is refused, what runs before what. Written down in PAL, a decision is an intent.
 
 THE NAME, word by word
+  Progressive
+    PAL is taken on a step at a time; nothing has to be written up front. A project can
+    begin with one decision on one function. It adds a test that proves the decision, the order
+    in which steps run, or the story the decision belongs to, only where that has really been
+    decided. What is not decided is left open on purpose. An existing codebase is taken on the
+    same way: one part, then the next.
   Agreement
     A decision counts once a person has agreed to its exact words. The coding agent writes the
     words, in a comment beside the code. Until a person has read them and said yes, the decision
     is only proposed. PAL keeps "proposed" and "agreed" apart and remembers which words were
     agreed, so a later change to those words, or to the code under them, comes back to a person.
-  Progressive
-    Agreement is built up a step at a time; nothing has to be written up front. A project can
-    begin with one decision on one function. It adds a test that proves the decision, the order
-    in which steps run, or the story the decision belongs to, only where that has really been
-    decided. What is not decided is left open on purpose. An existing codebase is taken on the
-    same way: one part, then the next.
   Language
     Decisions are written in a small fixed notation with three symbols: !! for an intent, | for
     steps that run in order, and ... for what is left open. Two more marks hang under an intent:
