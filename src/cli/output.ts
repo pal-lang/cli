@@ -91,23 +91,19 @@ export function errorForm(lines: readonly string[], argv: readonly string[]): st
 
 /** The command words of what was typed: the command, and its subcommand when it has one (`plugin add`). */
 function commandWords(argv: readonly string[]): string[] {
-  const COMMANDS = new Set(["status", "context", "init", "version", "docs", "sdp", "plugin", "lsp", "audit", "internal", "survey", "note", "outline",
+  const COMMANDS = new Set(["status", "context", "init", "version", "docs", "sdp", "plugin", "lsp", "audit", "survey", "note", "outline",
     "fmt", "decisions", "review", "verify", "approve", "capture", "refs", "calls", "glossary", "hub", "log"]);
   const all = argv.filter((word) => !word.startsWith("-"));
   const words = all.slice(Math.max(0, all.findIndex((word) => COMMANDS.has(word))));
-  const SUB: Record<string, readonly string[]> = { internal: ["refs", "calls"], plugin: ["list", "show", "add", "trust", "remove"], review: ["resolve", "reopen"],
+  const SUB: Record<string, readonly string[]> = { plugin: ["list", "show", "add", "trust", "remove"], review: ["resolve", "reopen"],
     approve: ["preview", "record"], lsp: ["serve"], hub: ["status", "push", "connect", "tasks", "task"], log: ["show", "export", "off", "on"] };
   const [first, second] = words;
   if (!first || !COMMANDS.has(first)) return [];
-  // The older `internal` forms of refs and calls are named as the top-level commands they are (one spelling).
-  if (first === "internal" && second && SUB.internal!.includes(second)) return [second];
   return second && SUB[first]?.includes(second) ? [first, second] : [first];
 }
 
 function typoForm(line: string, typed: readonly string[]): string[] {
-  // The older `internal` forms of refs and calls are printed as the top-level commands they are (one spelling).
-  const older = typed.findIndex((word, index) => word === "internal" && (typed[index + 1] === "refs" || typed[index + 1] === "calls"));
-  const argv = older >= 0 ? [...typed.slice(0, older), ...typed.slice(older + 1)] : typed;
+  const argv = typed;
   return [line].flatMap((line) => {
     const said = /^(error:|init: )/.test(line) ? line : `error: ${line}`;
     const typo = /^(\S+?): [\s\S]*?Did you mean ([^?]*)\?/.exec(line);

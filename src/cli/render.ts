@@ -200,7 +200,7 @@ export function noteWords(text: string): string {
 // Commands: `pal-cli` and the words that are its arguments, so a command is never split and is painted as one.
 
 const SUBCOMMANDS: Record<string, readonly string[] | "one"> = {
-  review: ["resolve"], approve: ["preview", "record"], internal: ["refs", "calls"], refs: ["h", "v"], calls: [], lsp: ["serve"],
+  review: ["resolve"], approve: ["preview", "record"], refs: ["h", "v"], calls: [], lsp: ["serve"],
   plugin: ["list", "show", "add", "trust", "remove"], docs: "one", sdp: "one", note: "one", status: ["changed"], glossary: "one",
   hub: ["status", "push", "connect", "tasks", "task"],
 };

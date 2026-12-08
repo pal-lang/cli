@@ -8,11 +8,11 @@ import { recordOnDisk, BACKEND, commits, repository, toml, write } from "../repo
 import { runRaw as cli } from "./run.js";
 
 const core = ["check", "checkpoint", "draft", "cap", "language", "adapter", "how-to-skill"];
-// refs and calls are top-level commands (plan 056 reverses 025's move of them under internal, which stays).
+// refs and calls are top-level commands (plan 056 reverses 025's move of them under internal, a command that no longer exists).
 const workflow = ["plugin", "audit", "version", "lsp", "status", "context", "decisions", "review", "verify", "approve", "capture", "note", "fmt", "sdp", "survey", "outline",
   "refs", "calls"];
 
-test("workflow discovery is the default and explicit internal use keeps core behavior", (t) => {
+test("workflow discovery is the default", (t) => {
   const root = repository(t, impactFixture());
   const bare = cli(root);
   const help = bare.stdout;
@@ -29,8 +29,8 @@ test("workflow discovery is the default and explicit internal use keeps core beh
   assert.doesNotMatch(cli(root, "status", "--help").stdout, /^Workflow$/m);
   for (const command of workflow) assert.match(help, new RegExp(`^  ${command} `, "m"));
   for (const command of core) assert.doesNotMatch(help, new RegExp(`^  ${command} `, "m"));
-  assert.match(help, /^  internal /m);
-  assert.match(help, /Ask PAL:\n  context [\s\S]*\n  note [\s\S]*\n  refs [\s\S]*\n  calls [\s\S]*\n  internal [\s\S]*Tell PAL:\n  capture [\s\S]*Check and close:\n  status [\s\S]*Setup and guidance:[\s\S]*Integrations:/);
+  assert.doesNotMatch(help, /^  internal /m);
+  assert.match(help, /Ask PAL:\n  context [\s\S]*\n  note [\s\S]*\n  refs [\s\S]*\n  calls [\s\S]*Tell PAL:\n  capture [\s\S]*Check and close:\n  status [\s\S]*Setup and guidance:[\s\S]*Integrations:/);
   assert.doesNotMatch(help, /transcript/);
   assert.equal(cli(root, "transcript", "old-session").code, 2);
   assert.match(cli(root, "docs", "writing/note").stdout, /pal-note:/);
@@ -44,24 +44,23 @@ test("workflow discovery is the default and explicit internal use keeps core beh
   const typo = cli(root, "statsu", "src");
   assert.equal(typo.code, 2);
   assert.match(typo.stderr, /Did you mean 'status'\?\nRun: pal-cli status src\n/, typo.stderr);
-  const optedIn = cli(root, "internal", "refs", "shareTask", "--json");
+  const optedIn = cli(root, "refs", "shareTask", "--json");
   assert.equal(optedIn.code, 0, optedIn.stderr);
   assert.equal((optedIn.json as { command: string }).command, "refs");
   assert.match(cli(root, "docs", "writing", "--help").stdout, /pal-cli docs writing\/decision-or-code/);
   assert.match(cli(root, "docs", "writing").stdout, /pal-cli docs <topic>/);
   assert.match(cli(root, "verify", "--help").stdout, /Examples:\n  \$ pal-cli verify \. --run[\s\S]*--design[\s\S]*Once the map agrees \(and the proof tests pass where they ran\) it closes your items/);
-  // The topic teaches the top-level name, and says in one sentence that the older form still runs.
+  // The topic teaches the one name there is.
   const topic = cli(root, "docs", "refs").stdout;
   assert.match(topic, /pal-cli refs <symbol> --up/);
-  assert.equal(topic.match(/pal-cli internal (?:refs|calls)/g)?.length, 2, "one sentence names both older forms");
-  // internal --help says first that refs and calls are top-level commands.
-  assert.match(cli(root, "internal", "--help").stdout, /^refs and calls are also top-level commands; these forms are kept for older sessions\.\n/);
+  assert.doesNotMatch(topic, /pal-cli internal/);
 
 });
 
 test("retired workflow routes and flags are rejected", (t) => {
   const root = repository(t, impactFixture());
   for (const args of [
+    ["internal"], ["internal", "refs", "shareTask"], ["internal", "calls", "shareTask"],
     ["internal", "context"], ["internal", "checkpoint"], ["internal", "status"], ["internal", "check"], ["internal", "verify"],
     ["internal", "draft"], ["internal", "docs"], ["internal", "survey"], ["internal", "outline"],
     ["internal", "fmt"], ["internal", "note"], ["mcp"], ["serve"], ["langs"], ["add", "language"], ["add-skill"],
@@ -70,14 +69,15 @@ test("retired workflow routes and flags are rejected", (t) => {
   ]) {
     assert.equal(cli(root, ...args).code, 2, args.join(" "));
   }
-  // internal context stays rejected; its error names the top-level command, not itself.
-  const context = cli(root, "internal", "context", "src/share.js");
+  // internal is no command any more: its old forms are refused like any unknown name.
+  assert.match(cli(root, "internal", "refs", "shareTask").rawErr, /^error: unknown command 'internal'/);
+  // A top-level command typed under another command: the error names the top-level command, not itself.
+  const context = cli(root, "plugin", "context", "src/share.js");
   assert.equal(context.code, 2);
-  assert.equal(context.rawErr, "error: unknown command 'context' under internal: context is a top-level command.\nRun: pal-cli context src/share.js\n");
+  assert.equal(context.rawErr, "error: unknown command 'context' under plugin: context is a top-level command.\nRun: pal-cli context src/share.js\n");
   assert.equal(cli(root, ...context.rawErr.split("\n")[1]!.replace(/^Run: pal-cli /, "").split(" ")).code, 0);
-  // A name no command has under internal points to internal's help; a near one to the top-level command.
-  assert.equal(cli(root, "internal", "nothing").rawErr, "error: unknown command 'nothing' under internal.\nMore (its arguments and an example): pal-cli internal --help\n");
-  assert.match(cli(root, "internal", "refx", "shareTask").rawErr, /^error: unknown command 'refx' under internal\.\nDid you mean 'refs'\?\nRun: pal-cli refs shareTask\n$/);
+  // A name no command has under a command points to that command's help; a near one to the subcommand meant.
+  assert.equal(cli(root, "plugin", "nothing").rawErr, "error: unknown command 'nothing' under plugin.\nMore (its arguments and an example): pal-cli plugin --help\n");
   assert.match(cli(root, "plugin", "lst").rawErr, /^error: unknown command 'lst' under plugin\.\nDid you mean 'list'\?\nRun: pal-cli plugin list\n$/);
 });
 

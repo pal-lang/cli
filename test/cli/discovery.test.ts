@@ -7,8 +7,7 @@ import { QUESTION_NOTE, QUESTIONS } from "../../src/cli/help-text.js";
 import { repository, toml } from "../repository.js";
 import { runRaw as cli } from "./run.js";
 
-// Plan 056 (survey views), 001 discovery and naming: refs and calls are top-level commands (the internal forms are
-// kept, the same commands), one question table in root help, the docs index and docs topics, and every `none` in
+// Plan 056 (survey views), 001 discovery and naming: refs and calls are top-level commands, one question table in root help, the docs index and docs topics, and every `none` in
 // context that has a structural answer names the command that prints it.
 
 const PACKAGE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -34,7 +33,7 @@ function words(command: string): string[] {
   return [...command.matchAll(/'([^']*)'|(\S+)/g)].map((match) => match[1] ?? match[2]!).slice(1);
 }
 
-test("refs and calls run at the top level; the internal forms print byte-identical text, JSON and exit codes", (t) => {
+test("refs and calls run at the top level, in text and JSON", (t) => {
   const root = repository(t, files);
   for (const args of [
     ["refs", "app/gates.py::require_owner"], ["refs", "app/gates.py::require_owner", "--up"], ["refs", "app/helpers.py::helper", "--down", "2"],
@@ -43,11 +42,7 @@ test("refs and calls run at the top level; the internal forms print byte-identic
   ]) {
     for (const json of [[], ["--json"]]) {
       const top = cli(root, ...json, ...args);
-      const older = cli(root, ...json, "internal", ...args);
       const said = [...json, ...args].join(" ");
-      assert.equal(older.code, top.code, said);
-      assert.equal(older.raw, top.raw, said);
-      assert.equal(older.rawErr, top.rawErr, said);
       if (!json.length && top.code === 0) assert.match(top.raw, new RegExp(`^${args[0]}: `), `the title names the command: ${said}`);
       if (json.length && top.code === 0) assert.equal((top.json as { command: string }).command, args[0]);
     }
@@ -56,7 +51,7 @@ test("refs and calls run at the top level; the internal forms print byte-identic
 
 test("a symbol named in the wrong file: the one file that defines it is the command to run; several are listed", (t) => {
   const root = repository(t, files);
-  for (const form of [[], ["internal"]]) {
+  for (const form of [[]] as string[][]) {
     const one = cli(root, ...form, "refs", "app/main.py::require_owner", "--up");
     assert.equal(one.code, 2);
     assert.match(one.stderr, /^error: app\/main\.py::require_owner: `app\/main\.py` has no symbol `require_owner`\. Did you mean `app\/gates\.py::require_owner`\?\n\s*Run: pal-cli refs app\/gates\.py::require_owner --up\n$/, one.rawErr);
@@ -109,7 +104,6 @@ test("help: refs and calls each give examples and their guide; --up's default re
   const refs = cli(root, "refs", "--help").stdout.replace(/\n +/g, " ");
   assert.match(refs, /--up \[n\] +list up to n direct users \(0 to 30, or all\); with no number, 30; without the flag, 5/);
   assert.match(cli(root, "docs", "refs").stdout, /list up to n on that side: with no number, 30; without the flag, 5;/);
-  assert.match(cli(root, "internal", "--help").stdout, /^refs and calls are also top-level commands; these forms are kept for older sessions\.\n/);
 });
 
 // A member name built-in types also have, on a receiver PAL cannot place, is counted with those names (plan 057/008 N3).

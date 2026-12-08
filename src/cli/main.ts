@@ -87,7 +87,7 @@ const program = new Command("pal-cli")
     // Help and version as every output is laid out: a prose line past the width wraps (a command stays whole).
     writeOut: (text) => process.stdout.write(paint(text.split("\n").flatMap((line) => wrapLine(line)).join("\n"), colourOn(process.stdout))),
     // Commander's own suggestion, `(Did you mean status?)`, said as every pal-cli error says one.
-    // An unknown name after a command that has subcommands is said with that command (`under internal`).
+    // An unknown name after a command that has subcommands is said with that command (`under plugin`).
     writeErr: (text) => process.stderr.write(paint(text.replace(/\n\(Did you mean (\S+?)\?\)/, (_, name: string) => `\nDid you mean '${name}'?`)
       .replace(/^error: unknown command '([^']+)'$/m, (said, name: string) => { const parent = parentOf(name); return parent ? `${said} under ${parent.name()}${topLevel(name) ? `: ${name} is a top-level command.` : "."}` : said; }),
     colourOn(process.stderr))),
@@ -397,12 +397,6 @@ program.command("audit")
     emit(await (await import("./status.js")).audit(target.length ? target : undefined, { ...options, ...flags, base: flags.base ?? "HEAD" }), global.json === true);
   });
 
-// refs and calls are top-level commands; `internal refs` and `internal calls` are the same commands, kept for older
-// sessions (same arguments, flags, exit codes and JSON).
-const internal = program.command("internal")
-  .description("the older names of refs and calls, kept for older sessions")
-  .addHelpText("before", "refs and calls are also top-level commands; these forms are kept for older sessions.\n");
-
 /** The target forms survey takes, said once: the path argument, a lens and every view read them the same way. */
 const SURVEY_TARGETS = `
 Target forms (the same for the path, a lens and every view):
@@ -466,7 +460,7 @@ program.command("glossary")
     emit(await (await import("./glossary.js")).glossary(names, options), global.json === true);
   });
 
-/** `calls`: one registration, on the top level and under `internal` (the older name). */
+/** `calls`. */
 function registerCalls(parent: Command): void {
   parent
     .command("calls")
@@ -481,7 +475,7 @@ function registerCalls(parent: Command): void {
     });
 }
 
-/** `refs`: one registration, on the top level and under `internal` (the older name). */
+/** `refs`. */
 function registerRefs(parent: Command): void {
   parent
     .command("refs")
@@ -535,8 +529,6 @@ function registerRefs(parent: Command): void {
 
 registerRefs(program);
 registerCalls(program);
-registerRefs(internal);
-registerCalls(internal);
 
 program.command("outline")
   .description("the project's PAL as a tree: each PAL file, its declarations, each intent by [slug] with its state, and how much of each flow the code implements")
@@ -564,7 +556,7 @@ program.command("fmt")
 
 // Help lists the commands by what they answer, in the order of the story above.
 const HELP_GROUPS: [string, string[]][] = [
-  ["Ask PAL:", ["context", "decisions", "note", "survey", "refs", "calls", "outline", "glossary", "internal"]],
+  ["Ask PAL:", ["context", "decisions", "note", "survey", "refs", "calls", "outline", "glossary"]],
   ["Tell PAL:", ["capture"]],
   ["Check and close:", ["status", "verify", "review", "approve", "audit", "fmt"]],
   ["Setup and guidance:", ["init", "docs", "sdp", "plugin", "log"]],
@@ -643,8 +635,7 @@ try {
     const give = argument?.description ? `It needs ${argument.description}.\n` : "";
     const help = error.code === "commander.unknownCommand" && used && words[1] && parentOf(words[1]) === used ? underCommand(used, words[1], typed, error.message)
       : error.code === "commander.unknownCommand" || !used ? `${close && !said ? `Did you mean '${close}'?\n` : ""}${runIt}${meant && !runIt ? `More (its arguments and an example): pal-cli ${meant} --help\n` : ""}More (every command): pal-cli --help`
-      // The older `internal` forms of refs and calls are named as the top-level commands (one spelling).
-      : `${give}More (its arguments and an example): pal-cli ${used.name() === "internal" && sub ? sub.name() : `${used.name()}${sub ? ` ${sub.name()}` : ""}`} --help`;
+      : `${give}More (its arguments and an example): pal-cli ${used.name()}${sub ? ` ${sub.name()}` : ""} --help`;
     process.stderr.write(`${paint(help.split("\n").flatMap((line) => wrapLine(line)).join("\n"), colourOn(process.stderr))}\n`);
   }
   if (process.exitCode !== 0 && program.opts<GlobalOptions>().json === true) {
@@ -652,7 +643,7 @@ try {
   }
 }
 
-/** The command typed before `name` when `name` is no subcommand of it: `internal` in `pal-cli internal context x`. */
+/** The command typed before `name` when `name` is no subcommand of it: `plugin` in `pal-cli plugin context x`. */
 function parentOf(name: string): Command | null {
   const words = process.argv.slice(2).filter((word) => !word.startsWith("-"));
   const parent = program.commands.find((command) => command.name() === words[0]);
@@ -666,8 +657,7 @@ function topLevel(name: string): Command | undefined {
 
 /**
  * The one command for an unknown name under a command with subcommands: the top-level command of that name, the
- * subcommand commander names as close, or that command's help. The older `internal` forms of refs and calls are
- * printed as the top-level `refs` and `calls` (one spelling).
+ * subcommand commander names as close, or that command's help.
  */
 function underCommand(parent: Command, name: string, typed: readonly string[], message: string): string {
   const at = typed.indexOf(name);
@@ -678,7 +668,7 @@ function underCommand(parent: Command, name: string, typed: readonly string[], m
   if (top) return rest.length || !needs(top) ? `Run: pal-cli ${[name, ...rest].join(" ")}` : `More (its arguments and an example): pal-cli ${name} --help`;
   const close = /Did you mean (\S+?)\?/.exec(message)?.[1];
   const meant = close ? parent.commands.find((command) => command.name() === close) : undefined;
-  const words = meant ? (parent.name() === "internal" ? [meant.name()] : [parent.name(), meant.name()]) : [];
+  const words = meant ? [parent.name(), meant.name()] : [];
   if (meant && (rest.length || !needs(meant))) return `Run: pal-cli ${[...words, ...rest].join(" ")}`;
   return `More (its arguments and an example): pal-cli ${meant ? words.join(" ") : parent.name()} --help`;
 }

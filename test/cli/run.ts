@@ -5,7 +5,7 @@ import { commandSpans, continuationIndent, WIDTH } from "../../src/cli/render.js
 
 const MAIN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "cli", "main.js");
 
-/** A pal-cli command as typed: `run(root, "refs", ...)` is the top-level refs (`internal refs` is the older form). */
+/** A pal-cli command as typed: `run(root, "refs", ...)` is the top-level refs (`refs` is the older form). */
 export function run(cwd: string, ...args: string[]) {
   return runRaw(cwd, ...args);
 }

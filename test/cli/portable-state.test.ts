@@ -58,7 +58,7 @@ function daily(file: string, symbol: string, intent: string): string[][] {
   return [
     ["status"], ["status", "--json"], ["review"], ["review", "--details", "--json"], ["decisions"], ["decisions", "--json"],
     ["verify"], ["verify", `!${intent}`, "--json"], ["context", file], ["context", `!${intent}`],
-    ["refs", symbol], ["calls", symbol], ["internal", "refs", symbol], ["internal", "calls", symbol], ["capture", file], ["fmt", "--check"], ["outline"], ["survey"],
+    ["refs", symbol], ["calls", symbol], ["refs", symbol], ["calls", symbol], ["capture", file], ["fmt", "--check"], ["outline"], ["survey"],
     ["note", "anything"], ["docs"], ["docs", "workflow"], ["sdp"], ["language", "list"], ["version", "--json"],
     ["approve", "preview", ".", "--name", "portable"], ["init"],
   ];

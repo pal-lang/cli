@@ -94,7 +94,7 @@ test("a second run of an unchanged tree scans and parses 0 files and builds no r
   const root = project(t);
   const first = counted(root, "context", "app/gates.py:6");
   assert.ok(first.counts["files scanned"]! > 0 && first.counts["graphs built"] === 1 && first.counts["entry point sets built"] === 1, JSON.stringify(first.counts));
-  for (const args of [["context", "app/gates.py:6"], ["status"], ["status", "app/gates.py"], ["internal", "refs", "@api/gates::require_owner"], ["survey"], ["survey", "app/main.py"]]) {
+  for (const args of [["context", "app/gates.py:6"], ["status"], ["status", "app/gates.py"], ["refs", "@api/gates::require_owner"], ["survey"], ["survey", "app/main.py"]]) {
     counted(root, ...args);
     const again = counted(root, ...args);
     assert.equal(again.counts["files scanned"], 0, `${args.join(" ")} scans nothing`);
@@ -121,7 +121,7 @@ test("editing one function body scans and parses that file alone and resolves on
 
 test("a run from the cache prints what a run without it prints, after an edit too", (t) => {
   const root = project(t);
-  const commands = [["context", "app/gates.py:6"], ["survey"], ["survey", "--section", "entry-points"], ["internal", "refs", "@api/main::list_items"], ["status", "app/main.py"]];
+  const commands = [["context", "app/gates.py:6"], ["survey"], ["survey", "--section", "entry-points"], ["refs", "@api/main::list_items"], ["status", "app/main.py"]];
   const fresh = () => commands.map((args) => {
     rmSync(join(root, ".pal", "cache"), { recursive: true, force: true });
     return counted(root, ...args).stdout;

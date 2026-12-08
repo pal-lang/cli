@@ -100,8 +100,6 @@ Ask PAL:
   glossary [name...]                        the project's domains, categories and business entities,
                                             as pal/_domains.pal, _categories.pal and _entities.pal
                                             write them
-  internal                                  the older names of refs and calls, kept for older
-                                            sessions
 
 Tell PAL:
   capture [options] <path...>               turn your markers and code into the record: preview,
@@ -184,8 +182,6 @@ Ask PAL:
   glossary [name...]                        the project's domains, categories and business entities,
                                             as pal/_domains.pal, _categories.pal and _entities.pal
                                             write them
-  internal                                  the older names of refs and calls, kept for older
-                                            sessions
 
 Tell PAL:
   capture [options] <path...>               turn your markers and code into the record: preview,

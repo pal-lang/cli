@@ -44,10 +44,10 @@ test("001 hubs rank by certain callers; a member name many classes define is a c
 
 test("001 refs headers split certain and name-only neighbours", (t) => {
   const root = repository(t, HUBS);
-  const result = run(root, "internal", "refs", "app/stores.py::A.fetch", "--up", "2");
+  const result = run(root, "refs", "app/stores.py::A.fetch", "--up", "2");
   assert.equal(result.code, 0, result.stderr);
   assert.match(result.stdout, /UP \(2 of 4 users · 0 certain, 4 name-only\) · 2 omitted/);
-  const json = run(root, "internal", "refs", "app/audit.py::record", "--json").json as Json;
+  const json = run(root, "refs", "app/audit.py::record", "--json").json as Json;
   assert.deepEqual([json.up.total, json.up.certain, json.up.name_only], [3, 3, 0]);
 });
 
@@ -61,19 +61,19 @@ test("037 turn 9: refs count apart, and list on request and last, name-only matc
   });
   // A real caller through an untyped object is never dropped (a dict's get and the project's get look the same
   // statically): counted by default, with the command that lists it.
-  const text = run(root, "internal", "refs", "app/cache.py::Cache.get").stdout;
+  const text = run(root, "refs", "app/cache.py::Cache.get").stdout;
   assert.match(text, /UP \(no users found but name-only matches on a name built-in types also have, left out below\)\n {2}2 name-only sites on a name built-in types also have left out \(2 users have no other\): the object may be a built-in one\n {2}List \(with them\): pal-cli refs app\/cache\.py::Cache\.get --with-name-only\n/);
-  assert.equal((run(root, "internal", "refs", "app/cache.py::Cache.get", "--json").json as Json).up.builtin_hidden, 2);
-  const listed = run(root, "internal", "refs", "app/cache.py::Cache.get", "--with-name-only").stdout;
+  assert.equal((run(root, "refs", "app/cache.py::Cache.get", "--json").json as Json).up.builtin_hidden, 2);
+  const listed = run(root, "refs", "app/cache.py::Cache.get", "--with-name-only").stdout;
   assert.match(listed, /^refs: app\/cache\.py::Cache\.get --with-name-only\n/, "the title names the flag");
   assert.match(listed, /UP \(2 of 2 users · 0 certain, 2 name-only \(2 of them on a name built-in types also have, so the object may be a built-in one: listed last\)\)/);
   assert.match(listed, /record · name-only, built-in name · /);
-  const json = run(root, "internal", "refs", "app/cache.py::Cache.get", "--with-name-only", "--json").json as Json;
+  const json = run(root, "refs", "app/cache.py::Cache.get", "--with-name-only", "--json").json as Json;
   assert.equal(json.up.builtin_name, 2);
-  const fill = run(root, "internal", "refs", "app/cache.py::Cache.fill", "--json").json as Json;
+  const fill = run(root, "refs", "app/cache.py::Cache.fill", "--json").json as Json;
   assert.equal(fill.up.builtin_name, undefined, "fill is no built-in method's name");
   const many = repository(t, { ...HUBS });
-  assert.match(run(many, "internal", "refs", "app/stores.py::A.fetch", "--up", "1").stdout, /\n {2}omitted, by file \(how many symbols each\): in code files: app\/\S+\.py \d+/);
+  assert.match(run(many, "refs", "app/stores.py::A.fetch", "--up", "1").stdout, /\n {2}omitted, by file \(how many symbols each\): in code files: app\/\S+\.py \d+/);
 });
 
 /** A test calls a route handler; the handler calls a service, which calls audit. Another test reaches a store by name only. */
@@ -551,7 +551,7 @@ test("037 turn 4: a member of what a function returns matches by name, so it is 
   });
   const [source] = json(root, "survey").sources;
   assert.deepEqual(names(source.unreferenced).filter((name: string) => name.startsWith("Pairings")), ["Pairings.unused"], "deny is called through service(request)");
-  const refs = run(root, "internal", "refs", "app/service.py::Pairings.deny").stdout;
+  const refs = run(root, "refs", "app/service.py::Pairings.deny").stdout;
   assert.match(refs, /app\/routes\.py::deny · name-only/);
 });
 
@@ -627,7 +627,7 @@ test("037 turn 7: a name built from a class is typed in its function and in func
     "app/stores/auth.py": "class AuthStore:\n    def verify(self, token):\n        return token\n\n    def unused(self):\n        return 0\n",
     "app/main.py": "from app.stores import AuthStore\n\n\ndef create_app(path):\n    auth = AuthStore(path)\n\n    def login(token):\n        return auth.verify(token)\n\n    return login\n",
   });
-  const refs = run(root, "internal", "refs", "app/stores/auth.py::AuthStore.verify").stdout;
+  const refs = run(root, "refs", "app/stores/auth.py::AuthStore.verify").stdout;
   assert.match(refs, /app\/main\.py::create_app\.login · certain/, "auth = AuthStore(path) types auth inside login too");
   const [source] = json(root, "survey").sources;
   assert.deepEqual(names(source.unreferenced).filter((name: string) => name.startsWith("AuthStore")), ["AuthStore.unused"]);
@@ -700,7 +700,7 @@ test("039 turn 10: context counts certain users over all of them; refs shows the
     "app/callers.py": `from . import audit\n\n\n${callers}`,
     "app/codec.py": "def unb64(text):\n    return text\n\n\ndef b64(text):\n    return text\n\n\ndef proof(raw, key):\n    claims = unb64(raw)\n    # pal-intent: bound a proof names this key\n    if claims != key:\n        raise ValueError(\"wrong key\")\n    expected = unb64(key)\n    # /pal-intent: bound\n    return b64(expected)\n",
   });
-  const refs = run(root, "internal", "refs", "app/audit.py::record").stdout;
+  const refs = run(root, "refs", "app/audit.py::record").stdout;
   assert.match(refs, /UP \(6 of 6 users\)/, "six callers, a default of five: the sixth is shown, not cut");
   assert.match(run(root, "context", "app/audit.py::record").stdout, /\nCALLERS 6 users: 6 in code \(1 file\), 0 in tests\n/, "all six are users, each listed");
   const capture = run(root, "capture", "app/codec.py");
@@ -778,10 +778,10 @@ test("042 turn 14: FILES says tests that reach a file by a name match only; refs
     "tests/test_store.py": "def test_lookup(store):\n    assert store.lookup_by_code(2) == 2\n",
   });
   assert.match(run(root, "survey", "--section", "files").stdout, /\n {2}app\/store\.py +\d+ +\d+ +0 \(\+1 by name\)/);
-  const down = run(root, "internal", "refs", "app/use.py::read").stdout;
+  const down = run(root, "refs", "app/use.py::read").stdout;
   assert.match(down, /DOWN \(no dependencies found but name-only matches on a name built-in types also have, left out below\)\n {2}1 name-only site on a name built-in types also have left out \(1 dependency has no other\): the object may be a built-in one\n {2}List \(with them\): pal-cli refs app\/use\.py::read --with-name-only\n/);
-  assert.match(run(root, "internal", "refs", "app/store.py::Store.get").stdout, /UP \(no users found but name-only matches on a name built-in types also have, left out below\)\n {2}1 name-only site/, "up counts it");
-  assert.match(run(root, "internal", "refs", "app/store.py::Store.get", "--with-name-only").stdout, /UP \(1 of 1 user · 0 certain, 1 name-only \(1 of them on a name built-in types also have/, "and lists it on request");
+  assert.match(run(root, "refs", "app/store.py::Store.get").stdout, /UP \(no users found but name-only matches on a name built-in types also have, left out below\)\n {2}1 name-only site/, "up counts it");
+  assert.match(run(root, "refs", "app/store.py::Store.get", "--with-name-only").stdout, /UP \(1 of 1 user · 0 certain, 1 name-only \(1 of them on a name built-in types also have/, "and lists it on request");
 });
 
 test("043 turn 15: init names the project from its manifest; entries a program declares are counted when a framework's are unknown; a site that registers a definition is said apart from a string", (t) => {
@@ -828,7 +828,7 @@ test("044 turn 15: refs names cut callers in code apart from cut tests", (t) => 
     "app/callers.py": `from . import audit\n\n\n${callers}`,
     "tests/test_audit.py": "from app import audit\n\n\ndef test_record():\n    assert audit.record(1) == 1\n",
   });
-  assert.match(run(root, "internal", "refs", "app/audit.py::record").stdout, /\n {2}omitted, by file \(how many symbols each\): in code files: app\/callers\.py \d+; in test files: \S*test_audit\.py 1\n/);
+  assert.match(run(root, "refs", "app/audit.py::record").stdout, /\n {2}omitted, by file \(how many symbols each\): in code files: app\/callers\.py \d+; in test files: \S*test_audit\.py 1\n/);
 });
 
 test("045 turn 16: files list the environment variables they read; a raise of the source's own class names the test that holds it; hubs called from one file only leave the default", (t) => {
@@ -856,7 +856,7 @@ test("046 turn 17: refs says which calls pass each optional parameter; FILES sho
     "app/routes.py": "from .service import inspect\n\n\ndef route(device):\n    return inspect(device, {})\n",
     "app/actions.py": "from .service import inspect\n\n\ndef act(device, generation):\n    return inspect(device, parameters={}, expected=generation)\n",
   });
-  const refs = run(root, "internal", "refs", "app/service.py::inspect").stdout;
+  const refs = run(root, "refs", "app/service.py::inspect").stdout;
   assert.match(refs, /\nOPTIONAL PARAMETERS {2}which certain calls from code pass each \(tests not counted\)\n {2}parameters {2}passed at app\/actions\.py:5, app\/routes\.py:5\n {2}expected {2}passed at app\/actions\.py:5 · left out at app\/routes\.py:5\n/);
 });
 

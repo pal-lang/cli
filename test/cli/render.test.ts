@@ -65,7 +65,7 @@ const COMMANDS: string[][] = [
   ["decisions"], ["decisions", "--all"], ["decisions", "src/cart.js"], ["decisions", "!cart_limit", "--details"],
   ["verify", "src/cart.js"], ["verify", "src/cart.js", "--run"], ["approve", "."], ["approve", ".", "--wording"], ["capture", "src/cart.js"],
   ["note", "doubt"], ["note", "--category", "note"], ["survey"], ["survey", "src/cart.js"], ["outline", "."], ["outline", "--code", "src/cart.js"],
-  ["audit", "--base", "HEAD"], ["refs", "@web/cart::addItem"], ["calls", "@web/cart::addItem"], ["internal", "refs", "@web/cart::addItem"], ["internal", "calls", "@web/cart::addItem"], ["plugin", "list"],
+  ["audit", "--base", "HEAD"], ["refs", "@web/cart::addItem"], ["calls", "@web/cart::addItem"], ["refs", "@web/cart::addItem"], ["calls", "@web/cart::addItem"], ["plugin", "list"],
   ["docs"], ["docs", "workflow/reading"], ["sdp"], ["version"], ["fmt", "--check"], ["--help"], ["status", "--help"], ["context"],
 ];
 
@@ -191,7 +191,7 @@ test("one spelling per file: a location prints as its repository path, a symbol 
   useSourcePaths([{ alias: "web", path: "src" }]);
   try {
     assert.equal(layout("  at @web/cart.js:9 · via @web/cart::addItem (@web/cart.js:3)\n"), "  at src/cart.js:9 · via @web/cart::addItem (src/cart.js:3)\n");
-    assert.equal(layout("  pal-cli internal refs @web/App.vue::save\n"), "  pal-cli internal refs @web/App.vue::save\n");
+    assert.equal(layout("  pal-cli refs @web/App.vue::save\n"), "  pal-cli refs @web/App.vue::save\n");
     assert.equal(layout("  pal-cli refs @web/App.vue::save --up\n"), "  pal-cli refs @web/App.vue::save --up\n");
     assert.equal(layout("  pal-cli calls @web/App.vue::save\n"), "  pal-cli calls @web/App.vue::save\n");
   } finally { useSourcePaths([]); }

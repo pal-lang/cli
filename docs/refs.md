@@ -18,8 +18,6 @@ START WITH THE QUESTION
   What needs fixing now?     pal-cli status <target>                     worklist and review
   More (calls in full): pal-cli docs calls
 
-pal-cli internal refs and pal-cli internal calls still run, with the same flags and output.
-
 A symbol is a function, class, method, a field as Class.member (--up: who reads it) or a module
 value; take it from context, outline --code or a refs result (frontend/api.ts::saveTodo).
 

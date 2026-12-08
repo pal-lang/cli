@@ -154,7 +154,7 @@ test("refs follows aliases and cycles, reports exact caps and stays inside the s
   assert.deepEqual([counts.total, counts.truncated, counts.levels], [3, 3, []]);
   assert.equal(query("h", symbol).total, 1);
   // A bare --up lists the callers one level (no longer an error).
-  assert.equal(run(root, "internal", "refs", symbol, "--up").code, 0);
+  assert.equal(run(root, "refs", symbol, "--up").code, 0);
   for (const args of [[symbol, "--up", "31"], ["h", symbol, "--up", "2"], ["h", symbol, "--up", "--down"], [symbol, "--limit", "1"]]) {
     assert.equal(run(root, "refs", ...args).code, 2, args.join(" "));
   }

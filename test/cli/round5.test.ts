@@ -89,14 +89,14 @@ test("G27: every step refs --up prints runs as printed, and a route entry's id i
 
 test("G27: an error with no step of its own ends in one labelled command", (t) => {
   const root = repository(t, routeFiles);
-  for (const args of [["refs", "nosuchname"], ["internal", "refs", "nosuchname"], ["context", "app/gates.py::nosuch"], ["refs"], ["internal", "refs"], ["calls"], ["calls", "nosuchname"]]) {
+  for (const args of [["refs", "nosuchname"], ["refs", "nosuchname"], ["context", "app/gates.py::nosuch"], ["refs"], ["refs"], ["calls"], ["calls", "nosuchname"]]) {
     const result = run(root, ...args);
     assert.equal(result.code, 2, args.join(" "));
     assert.match(result.rawErr, /^\s*(?:Next|Then|Run|Wait|List|See|Open|How|More)(?: \([^)]*\))?: pal-cli /m, `${args.join(" ")}:\n${result.rawErr}`);
   }
   // A missing argument says in words what to give.
-  assert.match(run(root, "internal", "refs").rawErr, /It needs the symbol to look up, written path::name/);
-  for (const form of [["refs"], ["internal", "refs"]]) {
+  assert.match(run(root, "refs").rawErr, /It needs the symbol to look up, written path::name/);
+  for (const form of [["refs"], ["refs"]]) {
     assert.match(run(root, ...form).rawErr, /It needs the symbol to look up, written path::name[\s\S]*?\nMore \(its arguments and an example\): pal-cli refs --help\n$/, form.join(" "));
   }
 });
@@ -106,7 +106,7 @@ test("G27: every step refs --down, calls and context print runs as printed, the 
   const outputs = [
     run(root, "refs", "app/routes/apps.py::list_apps", "--down"), run(root, "refs", "app/gates.py::require_owner"),
     run(root, "refs", "h", "app/gates.py::require_owner", "--up", "--limit", "3"), run(root, "calls", "app/gates.py::require_owner"),
-    run(root, "internal", "refs", "app/gates.py::require_owner"), run(root, "internal", "calls", "app/gates.py::require_owner"),
+    run(root, "refs", "app/gates.py::require_owner"), run(root, "calls", "app/gates.py::require_owner"),
     run(root, "context", "app/gates.py:10"), run(root, "context", "app/routes/apps.py:9"), run(root, "context", "app/main.py:5"),
   ];
   const steps = new Set<string>();

@@ -296,7 +296,7 @@ test("a reworded rule opens its code for review before the wording is recorded, 
 
 test("refs --up alone lists the callers, one level", (t) => {
   const root = repository(t, twoRules);
-  const refs = run(root, "internal", "refs", "@web/rules::a", "--up");
+  const refs = run(root, "refs", "@web/rules::a", "--up");
   assert.equal(refs.code, 0, refs.stderr);
   assert.match(refs.stdout, /^UP /m);
   assert.doesNotMatch(refs.stdout, /^DOWN /m);
@@ -514,7 +514,7 @@ test("a function passed by name (Depends(require_csrf)) is one of its callers", 
     "pal/app/m.py.pal": "routine Depends(x)\nroutine factory()\n",
     "app/m.py": "def Depends(x):\n    return x\n\n\ndef factory():\n    def require_csrf():\n        return 1\n\n    def delete(s=Depends(require_csrf)):\n        return s\n\n    return delete\n",
   });
-  const refs = run(root, "internal", "refs", "@app/m::factory.require_csrf", "--up").stdout;
+  const refs = run(root, "refs", "@app/m::factory.require_csrf", "--up").stdout;
   assert.match(refs, /UP \(1 of 1 user\)[\s\S]*app\/m\.py::factory\.delete · certain/);
 });
 

@@ -20,7 +20,6 @@ Install it with `npm install -g @pal-lang/cli` (Node.js 24); the command is `pal
 - `calls <symbol>` — the calls inside a routine, in source order, with their targets.
 - `outline [path]` — the project's PAL as a tree, each intent with its state; `--code` gives the code's symbols instead.
 - `glossary [name]` — the project's domains, categories and business entities.
-- `internal` — the older names of `refs` and `calls`, kept for older sessions.
 
 ### Tell PAL
 
