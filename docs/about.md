@@ -87,6 +87,9 @@ WHAT A PROJECT GAINS
   A person who decides what matters
     The person reads and agrees sentences about behaviour, in business words. The lines of code
     stay the agent's work.
+  A project its developer can still read
+    PAL files are far shorter than the code and use its real names. A person reads what an area
+    decided, goes from any name to the exact lines, and keeps their own picture of the project.
   A picture of the product
     An intent can serve a larger one, so decisions hang under features and features under
     stories. The record then also says what the product promises and how settled each part is.
